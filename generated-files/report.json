@@ -5095,7 +5095,7 @@
       },
       {
         "name": "spark_dataproc_simple_producer_test",
-        "status": "SUCCESS",
+        "status": "FAILURE",
         "tests": [
           {
             "name": "1.json",
@@ -5180,10 +5180,12 @@
           },
           {
             "name": "link",
-            "status": "SUCCESS",
+            "status": "FAILURE",
             "validation_type": "semantics",
             "entity_type": "link",
-            "details": [],
+            "details": [
+              "event 2024-10-17T09:18:26.825Z, no matching entity"
+            ],
             "tags": {
               "facets": [
                 "run_event"

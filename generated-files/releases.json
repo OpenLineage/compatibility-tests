@@ -9,7 +9,7 @@
   },
   {
     "name": "dbt",
-    "latest_version": "1.12.7"
+    "latest_version": "1.12.8"
   },
   {
     "name": "openlineage",
