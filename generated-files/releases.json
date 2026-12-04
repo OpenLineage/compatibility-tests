@@ -21,14 +21,14 @@
   },
   {
     "name": "dataproc-2-1-deb11",
-    "latest_version": "dataproc-2-1-deb11-20261029-070500-rc01"
+    "latest_version": "dataproc-2-1-deb11-20261201-221701-rc01"
   },
   {
     "name": "dataproc-2-1-ubu20",
-    "latest_version": "dataproc-2-1-ubu20-20261029-070500-rc01"
+    "latest_version": "dataproc-2-1-ubu20-20261201-221701-rc01"
   },
   {
     "name": "dataproc-2-2-ubu22",
-    "latest_version": "dataproc-2-2-ubu22-20261121-232225-rc01"
+    "latest_version": "dataproc-2-2-ubu22-20261201-221701-rc01"
   }
 ]

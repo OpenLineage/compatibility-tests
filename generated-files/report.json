@@ -5095,7 +5095,7 @@
       },
       {
         "name": "spark_dataproc_simple_producer_test",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "1.json",
@@ -5180,12 +5180,10 @@
           },
           {
             "name": "link",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "link",
-            "details": [
-              "event 2024-10-17T09:18:26.825Z, no matching entity"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
@@ -59905,6 +59903,290 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hive_dataproc",
+    "component_type": "producer",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.55.0",
+    "scenarios": [
+      {
+        "name": "aggregate_job",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "default:createtable_as_select.default.monthly_transaction_summary:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "columnLineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset",
+                  "column",
+                  "transformation"
+                ]
+              }
+            }
+          },
+          {
+            "name": "hive_properties_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_properties"
+              ]
+            }
+          },
+          {
+            "name": "hive_query_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_query"
+              ]
+            }
+          },
+          {
+            "name": "hive_session_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_session"
+              ]
+            }
+          },
+          {
+            "name": "processing_engine_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "processing_engine"
+              ]
+            }
+          },
+          {
+            "name": "run_event_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "run_event"
+              ]
+            }
+          },
+          {
+            "name": "schema_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "sql_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ]
+            }
+          },
+          {
+            "name": "symlinks_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "symlinks"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hive_dataproc",
+    "component_type": "producer",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.34.0",
+    "scenarios": [
+      {
+        "name": "aggregate_job",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "default:createtable_as_select.default.monthly_transaction_summary:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "columnLineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset",
+                  "column",
+                  "transformation"
+                ]
+              }
+            }
+          },
+          {
+            "name": "hive_properties_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_properties"
+              ]
+            }
+          },
+          {
+            "name": "hive_query_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_query"
+              ]
+            }
+          },
+          {
+            "name": "hive_session_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_session"
+              ]
+            }
+          },
+          {
+            "name": "processing_engine_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "processing_engine"
+              ]
+            }
+          },
+          {
+            "name": "run_event_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "run_event"
+              ]
+            }
+          },
+          {
+            "name": "schema_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "sql_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ]
+            }
+          },
+          {
+            "name": "symlinks_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "symlinks"
+              ]
+            }
           }
         ]
       }
