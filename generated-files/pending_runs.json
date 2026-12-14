@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "component": "hive_dataproc",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.56.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.30.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.32.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.56.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.3.2",
+    "openlineage_version": "1.30.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.3.2",
+    "openlineage_version": "1.32.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.3.2",
+    "openlineage_version": "1.56.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.5.1",
+    "openlineage_version": "1.30.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.5.1",
+    "openlineage_version": "1.32.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  },
+  {
+    "component": "spark_dataproc",
+    "component_version": "3.5.1",
+    "openlineage_version": "1.56.0",
+    "failures": 1,
+    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
+    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941"
+  }
+]

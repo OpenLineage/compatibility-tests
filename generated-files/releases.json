@@ -13,7 +13,7 @@
   },
   {
     "name": "openlineage",
-    "latest_version": "1.55.0"
+    "latest_version": "1.56.0"
   },
   {
     "name": "dataproc-2-0-ubu18",
@@ -29,6 +29,6 @@
   },
   {
     "name": "dataproc-2-2-ubu22",
-    "latest_version": "dataproc-2-2-ubu22-20261207-231622-rc01"
+    "latest_version": "dataproc-2-2-ubu22-20261213-103908-rc01"
   }
 ]
