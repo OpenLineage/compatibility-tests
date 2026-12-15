@@ -33,15 +33,21 @@ download_dir=$(mktemp -d)
 trap 'rm -rf "$download_dir"' EXIT
 
 # Prints the file name of the released jar, uploading it first when it is not in the jar directory.
+# It runs in $(...), where bash ignores `set -e`, so every failure returns explicitly: a jar that isn't on Maven
+# yet (a release is tagged hours before its jars reach Maven Central) must fail here, not on every cluster.
 release_jar() {
   local artifact="$1" version="$2"
   local file="$artifact-$version.jar"
+  local url="$MAVEN_URL/$artifact/$version/$file"
   if gcloud storage ls "$jars_dir/$file" > /dev/null 2>&1; then
     echo "$file already in $jars_dir" >&2
   else
     echo "$file not in $jars_dir, downloading from Maven" >&2
-    curl -fsSL -o "$download_dir/$file" "$MAVEN_URL/$artifact/$version/$file"
-    gcloud storage cp "$download_dir/$file" "$jars_dir/$file" >&2
+    if ! curl -fsSL -o "$download_dir/$file" "$url"; then
+      echo "::error title=OpenLineage jar not available::$file could not be downloaded from $url (not on Maven yet?)" >&2
+      return 1
+    fi
+    gcloud storage cp "$download_dir/$file" "$jars_dir/$file" >&2 || return 1
   fi
   echo "$file"
 }
@@ -64,9 +70,9 @@ fi
 entries=()
 for version in "${versions[@]}"; do
   spark_jar="$snapshot_spark"
-  [[ -n "$spark_jar" ]] || spark_jar=$(release_jar openlineage-spark_2.12 "$version")
+  if [[ -z "$spark_jar" ]]; then spark_jar=$(release_jar openlineage-spark_2.12 "$version"); fi
   gcs_jar="$snapshot_gcs"
-  [[ -n "$gcs_jar" ]] || gcs_jar=$(release_jar transports-gcs "$version")
+  if [[ -z "$gcs_jar" ]]; then gcs_jar=$(release_jar transports-gcs "$version"); fi
   entries+=("$version:$spark_jar:$gcs_jar")
 done
 
