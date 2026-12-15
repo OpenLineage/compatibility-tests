@@ -24,7 +24,7 @@ def real(selection):
     (".github/workflows/consumer_dataplex.yml", {"dataplex"}),
     # shared actions and scripts run every component using them
     (".github/actions/dataproc_cluster/action.yml", {"spark_dataproc", "hive_dataproc"}),
-    (".github/actions/get_openlineage_artifacts/action.yml", {"hive_dataproc"}),
+    ("dev/dataproc/get_openlineage_jars.py", {"spark_dataproc", "hive_dataproc"}),
     ("scripts/get_valid_test_scenarios.sh", {"spark_dataproc", "hive_dataproc", "dbt"}),
     ("dev/dataproc/dataproc_workflow.py", {"spark_dataproc", "hive_dataproc"}),
     ("dev/dataproc/install_jars.sh", {"spark_dataproc", "hive_dataproc"}),

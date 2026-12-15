@@ -38,7 +38,6 @@ REAL_RUN_PATHS = {
         "producer/hive_dataproc/",
         ".github/workflows/producer_hive_dataproc.yml",
         ".github/actions/dataproc_cluster/",
-        ".github/actions/get_openlineage_artifacts/",
         ".github/actions/upload_artifacts/",
         "scripts/get_valid_test_scenarios.sh",
         "dev/dataproc/",
