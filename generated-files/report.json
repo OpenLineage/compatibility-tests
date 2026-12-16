@@ -5026,16 +5026,6 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "simple_run_event.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.15.0"
-            }
-          },
-          {
             "name": "process",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -5087,52 +5077,8 @@
       },
       {
         "name": "spark_dataproc_simple_producer_test",
-        "status": "SUCCESS",
+        "status": "FAILURE",
         "tests": [
-          {
-            "name": "1.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.23.0",
-              "input": "spark_dataproc"
-            }
-          },
-          {
-            "name": "2.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.23.0",
-              "input": "spark_dataproc"
-            }
-          },
-          {
-            "name": "3.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.23.0",
-              "input": "spark_dataproc"
-            }
-          },
-          {
-            "name": "4.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.23.0",
-              "input": "spark_dataproc"
-            }
-          },
           {
             "name": "process",
             "status": "SUCCESS",
@@ -5172,10 +5118,12 @@
           },
           {
             "name": "link",
-            "status": "SUCCESS",
+            "status": "FAILURE",
             "validation_type": "semantics",
             "entity_type": "link",
-            "details": [],
+            "details": [
+              "event 2024-10-17T09:18:26.825Z, no matching entity"
+            ],
             "tags": {
               "facets": [
                 "run_event"
@@ -5188,358 +5136,6 @@
         "name": "airflow",
         "status": "SUCCESS",
         "tests": [
-          {
-            "name": "line_01.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_02.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_03.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_04.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_05.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_06.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_07.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_08.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_09.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_10.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_11.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_12.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_13.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_14.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_15.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_16.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_17.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_18.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_19.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_20.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_21.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_22.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_23.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_24.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_25.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_26.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_27.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_28.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_29.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_30.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_31.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
-          {
-            "name": "line_32.json",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "openlineage_version": "1.14.0",
-              "input": "airflow"
-            }
-          },
           {
             "name": "process",
             "status": "SUCCESS",
@@ -66244,6 +65840,148 @@
                   "dataset"
                 ]
               }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hive_dataproc",
+    "component_type": "producer",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.56.0",
+    "scenarios": [
+      {
+        "name": "aggregate_job",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "default:createtable_as_select.default.monthly_transaction_summary:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "columnLineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset",
+                  "column",
+                  "transformation"
+                ]
+              }
+            }
+          },
+          {
+            "name": "hive_properties_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_properties"
+              ]
+            }
+          },
+          {
+            "name": "hive_query_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_query"
+              ]
+            }
+          },
+          {
+            "name": "hive_session_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_session"
+              ]
+            }
+          },
+          {
+            "name": "processing_engine_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "processing_engine"
+              ]
+            }
+          },
+          {
+            "name": "run_event_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "run_event"
+              ]
+            }
+          },
+          {
+            "name": "schema_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "sql_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ]
+            }
+          },
+          {
+            "name": "symlinks_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "symlinks"
+              ]
             }
           }
         ]

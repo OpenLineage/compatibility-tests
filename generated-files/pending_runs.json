@@ -1,10 +1,1 @@
-[
-  {
-    "component": "hive_dataproc",
-    "component_version": "3.1.3",
-    "openlineage_version": "1.56.0",
-    "failures": 2,
-    "first_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49359674941",
-    "last_failed_run": "https://github.com/OpenLineage/compatibility-tests/actions/runs/49664260257"
-  }
-]
+[]
