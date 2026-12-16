@@ -15,7 +15,7 @@ OL_JARS = ("1.32.0:openlineage-spark_2.12-1.32.0.jar:transports-gcs-1.32.0.jar;"
 @pytest.fixture
 def stubs(tmp_path):
     """Stub commands on PATH; returns (run, recorded). STUB_RUNNER=crash makes run-scenarios fail without status.json,
-    STUB_GCS_HAS lists the gs:// objects that exist."""
+    STUB_GCS_HAS lists the gs:// objects that exist, curl fails (like a 404) for URLs containing STUB_MAVEN_MISSING."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     calls = tmp_path / "calls.jsonl"
@@ -37,6 +37,7 @@ exit 0
 """)
     (bin_dir / "curl").write_text(f"""#!/bin/bash
 {record}
+for url in "$@"; do [[ -n "${{STUB_MAVEN_MISSING:-}}" && "$url" == *"$STUB_MAVEN_MISSING"* ]] && exit 22; done
 while [[ $# -gt 0 ]]; do [[ "$1" == -o ]] && touch "$2"; shift; done
 """)
     for stub in bin_dir.iterdir():
@@ -194,3 +195,30 @@ def test_run_scenarios_needs_the_transport_of_the_version(stubs, tmp_path):
     assert result.returncode != 0
     assert "No GCS transport jar for 1.99.0" in result.stderr
     assert recorded("python") == []
+
+
+# ---------- stage_openlineage_jars.sh ----------
+
+def test_stage_uploads_released_jars_missing_from_gcs(stubs):
+    run, recorded = stubs
+    result = run("stage_openlineage_jars.sh", "1.56.0")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "1.56.0:openlineage-spark_2.12-1.56.0.jar:transports-gcs-1.56.0.jar"
+    uploads = [c[-1] for c in recorded("gcloud") if c[1:3] == ["storage", "cp"]]
+    assert uploads == ["gs://open-lineage-e2e/jars/openlineage-spark_2.12-1.56.0.jar",
+                       "gs://open-lineage-e2e/jars/transports-gcs-1.56.0.jar"]
+
+
+@pytest.mark.parametrize("missing", ["openlineage-spark_2.12-1.56.0.jar", "transports-gcs-1.56.0.jar"])
+def test_stage_fails_when_a_jar_is_not_on_maven(stubs, missing):
+    """Release check 49359674941: the 1.56.0 Spark jar wasn't on Maven yet, staging passed anyway and every
+    cluster's init action failed on the missing jar."""
+    run, recorded = stubs
+    result = run("stage_openlineage_jars.sh", "1.32.0", "1.56.0", env={
+        "STUB_GCS_HAS": "gs://open-lineage-e2e/jars/openlineage-spark_2.12-1.32.0.jar "
+                        "gs://open-lineage-e2e/jars/transports-gcs-1.32.0.jar",
+        "STUB_MAVEN_MISSING": missing})
+    assert result.returncode != 0
+    assert result.stdout == ""
+    assert f"{missing} could not be downloaded" in result.stderr
+    assert not any(c[-1].endswith(missing) for c in recorded("gcloud") if c[1:3] == ["storage", "cp"])
