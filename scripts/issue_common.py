@@ -1,4 +1,4 @@
-"""Shared pieces of the scripts that keep issues in sync with CI (ci_alarm.py).
+"""Shared pieces of the scripts that keep issues in sync with CI (ci_alarm.py, issue_sync.py).
 
 An issue owned by a script carries a hidden marker with its key, e.g. `<!-- compat-tests:issue key=workflow:Release check -->`,
 and a hidden JSON state block. The scripts only ever touch issues with their marker. Each script first plans its actions
@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 from dataclasses import dataclass, field
+from os.path import join
 
 MARKER = "<!-- compat-tests:issue key={key} -->"
 MARKER_RE = re.compile(r"<!-- compat-tests:issue key=(.+?) -->")
@@ -22,6 +23,10 @@ class Issue:
     title: str
     body: str
     state: str  # "OPEN" or "CLOSED"
+    labels: list = field(default_factory=list)  # names; `gh` gives [{name, ...}]
+
+    def __post_init__(self):
+        self.labels = [label["name"] if isinstance(label, dict) else label for label in self.labels or []]
 
     @property
     def key(self):
@@ -59,6 +64,30 @@ def render_body(key, text, state):
     # "--" can't appear inside an HTML comment; the state is JSON, so escape it
     state_json = json.dumps(state, sort_keys=True).replace("--", "\\u002d\\u002d")
     return f"{MARKER.format(key=key)}\n{text.rstrip()}\n\n{OWNED_NOTE}\n<!-- compat-tests:state {state_json} -->\n"
+
+
+def component_path(component_type, name):
+    return join("consumer", "consumers", name) if component_type == "consumer" else join("producer", name)
+
+
+def read_maintainers(path):
+    """GitHub names from a maintainers.json; [] when the file is missing."""
+    try:
+        with open(path) as f:
+            return [m["github-name"] for m in json.load(f) if m.get("github-name")]
+    except FileNotFoundError:
+        return []
+
+
+def maintainers(component_type, name, scenario=None, root="."):
+    """(component maintainers, scenario maintainers not already listed for the component)."""
+    path = join(root, component_path(component_type, name))
+    component = read_maintainers(join(path, "maintainers.json"))
+    if scenario is None:
+        return component, []
+    scenario_only = [m for m in read_maintainers(join(path, "scenarios", scenario, "maintainers.json"))
+                     if m not in component]
+    return component, scenario_only
 
 
 def owned_issues(issues):
@@ -104,7 +133,7 @@ class Gh:
 
     def list_issues(self, label):
         out = self._run("issue", "list", "--label", label, "--state", "all", "--limit", "1000",
-                        "--json", "number,title,body,state")
+                        "--json", "number,title,body,state,labels")
         return [Issue(**item) for item in json.loads(out)]
 
     def ensure_label(self, label, color, description):

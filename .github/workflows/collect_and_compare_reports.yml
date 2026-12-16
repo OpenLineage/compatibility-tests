@@ -65,6 +65,14 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      # this run's reports before the merge: issue_sync.py dates the version pairs this run ran
+      - uses: actions/upload-artifact@v4
+        with:
+          name: run-report
+          path: reports/new-report.json
+          retention-days: 1
+          if-no-files-found: error
+
       - uses: actions/upload-artifact@v4
         with:
           name: retention-failures-report
