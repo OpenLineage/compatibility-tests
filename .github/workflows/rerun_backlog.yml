@@ -1,0 +1,111 @@
+name: Rerun backlog
+
+# Reruns the version pairs the daily release check doesn't refresh: failing pairs (a fixed expectation clears its
+# failure only when the pair runs again) and gaps (pairs or scenarios without a result), see scripts/rerun_backlog.py.
+# One batch at a time: this dispatches the release check with the first batch, `notify=false` (the report is updated,
+# issues aren't) and the remaining batches as `backlog`; the release check's last job dispatches this workflow again
+# with them, until none is left.
+on:
+  schedule:
+    - cron: "0 5 1 * *"  # monthly
+  workflow_dispatch:
+    inputs:
+      batches:
+        description: "remaining batches (JSON, set by the release check); empty = compute the backlog from main's report"
+        required: false
+        default: ''
+      spark-per-batch:
+        description: "OpenLineage versions per Spark version in a batch (one cluster per Spark version)"
+        required: false
+        default: '7'
+      hive-per-batch:
+        description: "Hive pairs in a batch (one cluster each)"
+        required: false
+        default: '5'
+      dry-run:
+        description: "'true' only prints the batches"
+        required: false
+        default: 'false'
+      publish:
+        description: "passed to the release check; 'false' to test from a branch"
+        required: false
+        default: 'true'
+
+concurrency:
+  group: rerun-backlog
+  cancel-in-progress: false
+
+permissions:
+  actions: write  # dispatches the release check
+  contents: read
+
+jobs:
+  next-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plan the batches
+        id: plan
+        env:
+          BATCHES: ${{ github.event.inputs.batches }}
+          SPARK_PER_BATCH: ${{ github.event.inputs.spark-per-batch || '7' }}
+          HIVE_PER_BATCH: ${{ github.event.inputs.hive-per-batch || '5' }}
+        run: |
+          if [[ -n "$BATCHES" ]]; then
+            echo "$BATCHES" | jq . > batches.json
+            echo "Continuing the backlog: $(jq length batches.json) batches left" >> "$GITHUB_STEP_SUMMARY"
+          else
+            (cd scripts && python3 rerun_backlog.py --report ../generated-files/report.json \
+              --pending ../generated-files/pending_runs.json --producers-dir ../producer \
+              --spark-per-batch "$SPARK_PER_BATCH" --hive-per-batch "$HIVE_PER_BATCH" \
+              --out ../batches.json --summary "$GITHUB_STEP_SUMMARY")
+          fi
+          echo "count=$(jq length batches.json)" >> "$GITHUB_OUTPUT"
+
+      # the daily run (or a manual one) may be using the Dataproc quota
+      - name: Wait for a running release check
+        if: ${{ steps.plan.outputs.count != '0' && github.event.inputs.dry-run != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 1 66); do
+            running=$(gh run list --repo "${{ github.repository }}" --workflow main_new_release.yml --limit 20 \
+              --json status --jq '[.[] | select(.status != "completed")] | length')
+            [[ "$running" == "0" ]] && exit 0
+            echo "a release check is running, waiting"
+            sleep 300
+          done
+          echo "::error::a release check has been running for 5.5 hours; dispatch this workflow again with the batches"
+          exit 1
+
+      - name: Dispatch the release check with the next batch
+        if: ${{ steps.plan.outputs.count != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event.inputs.dry-run || 'false' }}
+          PUBLISH: ${{ github.event.inputs.publish || 'true' }}
+        run: |
+          args=(--repo "${{ github.repository }}" --ref "${{ github.ref_name }}" -f "publish=$PUBLISH")
+          while IFS=$'\t' read -r name value; do
+            args+=(-f "$name=$value")
+          done < <(python3 -c '
+          import json, sys
+          sys.path.insert(0, "scripts")
+          from rerun_backlog import dispatch_inputs
+          batches = json.load(open("batches.json"))
+          for name, value in dispatch_inputs(batches[0], batches[1:]).items():
+              print(f"{name}\t{value}")
+          ')
+          {
+            echo "### Next batch"
+            echo '```json'
+            jq '.[0]' batches.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "dry run: gh workflow run main_new_release.yml ${args[*]}"
+          else
+            gh workflow run main_new_release.yml "${args[@]}"
+          fi
