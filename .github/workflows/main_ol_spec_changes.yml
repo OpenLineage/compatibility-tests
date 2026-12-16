@@ -48,6 +48,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # describe_trigger.py lists the commits since the last report update
 
       - name: create dir for ol spec and report
         id: dir_for_spec
@@ -74,6 +76,23 @@ jobs:
           if [ -f updated-spec-versions.json ]; then
             echo "changes_found=true" >> $GITHUB_OUTPUT
           fi
+
+      # what triggered this run, for the likely culprit in the compatibility issues
+      - name: Describe the trigger
+        run: |
+          python3 scripts/describe_trigger.py \
+            --kind "${{ github.event_name == 'workflow_dispatch' && 'manual' || 'spec_change' }}" \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --spec-versions generated-files/spec_versions.json \
+            --updated-spec-versions updated-spec-versions.json \
+            --out trigger.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trigger
+          path: trigger.json
+          retention-days: 1
 
       - uses: actions/upload-artifact@v4
         if: steps.check-changes.outputs.changes_found == 'true'
@@ -186,7 +205,8 @@ jobs:
     needs:
       - initialize_workflow
       - collect-and-compare-reports
-    if: ${{ !cancelled() && needs.collect-and-compare-reports.outputs.new_failures == 'true' }}
+    # every run: fixed scenarios close their issues too
+    if: ${{ !cancelled() && needs.collect-and-compare-reports.result == 'success' }}
     uses: ./.github/workflows/notify_maintainers.yml
     with:
       workflow-type: 'spec_change'

@@ -1,42 +1,36 @@
 import argparse
 import json
-from os.path import isfile, join
+
+from issue_common import maintainers
 
 
-def get_failures(components, skip_maintainers=False):
+def versions(component):
+    """`3.5.1 × OL 1.56.0`; consumers and the spec scenarios may have neither."""
+    parts = [v for v in (component.get('component_version'),
+                         f"OL {component['openlineage_version']}" if component.get('openlineage_version') else None) if v]
+    return ' × '.join(parts)
+
+
+def get_failures(components, skip_maintainers=False, root='.'):
     result = ''
     for component in components:
-        result += f"## Component: {component['name']}\n"
+        label = versions(component)
+        result += f"## Component: {component['name']}{f' ({label})' if label else ''}\n"
         if not skip_maintainers:
-            component_path = get_component_path(component)
-            consumer_github_maintainers = [maintainer.get('github-name') for maintainer in json.load(
-                open(join(component_path, 'maintainers.json'), 'r'))
-                                           if maintainer.get('github-name') is not None]
-            result += "Maintainers for component: " + ' '.join([f"@{cgm}" for cgm in consumer_github_maintainers]) + '  \n'
+            component_maintainers, _ = maintainers(component['component_type'], component['name'], root=root)
+            result += "Maintainers for component: " + ' '.join(f"@{m}" for m in component_maintainers) + '  \n'
         for failed in component['scenarios']:
             result += f"### Scenario: {failed['name']}\n"
             if not skip_maintainers:
-                scenario_github_maintainers = [maintainer.get('github-name') for maintainer in
-                    json.load(open(get_scenario_path(component_path, failed), 'r')) if maintainer.get('github-name') is not None]
-                result += "Maintainers for scenario: " + ' '.join(
-                    [f"@{cgm}" for cgm in scenario_github_maintainers if cgm not in consumer_github_maintainers]) + '  \n'
-            # result += f"failures in: \n"
+                _, scenario_maintainers = maintainers(component['component_type'], component['name'], failed['name'],
+                                                      root=root)
+                result += "Maintainers for scenario: " + ' '.join(f"@{m}" for m in scenario_maintainers) + '  \n'
             result += '\n'.join(
                 [f"name: {t['name']},  \nvalidation_type: {t['validation_type']}  \nentity_type: {t['entity_type']}  \ndetails:  \n\t" +
                  '  \n\t'.join([f"`{d}`" for d in t['details']]) for t in failed['tests']])
             result += '\n'
         result += '\n'
     return result
-
-
-def get_scenario_path(component_path, failed):
-    return join(component_path, 'scenarios', failed['name'], 'maintainers.json')
-
-
-def get_component_path(component):
-    if component['component_type'] == 'consumer':
-        return join('consumer', 'consumers', component['name'])
-    return join('producer', component['name'])
 
 
 def get_arguments():

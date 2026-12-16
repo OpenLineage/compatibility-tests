@@ -87,6 +87,8 @@ jobs:
 
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # describe_trigger.py lists the commits since the last report update
 
       # finds new releases of OpenLineage, dbt and Dataproc (new images in the image families we test)
       - name: Select components to run
@@ -94,6 +96,23 @@ jobs:
         env:
           DATAPROC_IMAGES: ${{ needs.find-dataproc-images.outputs.dataproc_images }}
         run: ./scripts/select_components.sh
+
+      # what triggered this run, for the likely culprit in the compatibility issues
+      - name: Describe the trigger
+        run: |
+          python3 scripts/describe_trigger.py \
+            --kind "${{ github.event_name == 'workflow_dispatch' && 'manual' || 'release' }}" \
+            --event "${{ github.event_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --releases generated-files/releases.json \
+            --updated-releases generated-files/updated-releases.json \
+            --out trigger.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trigger
+          path: trigger.json
+          retention-days: 1
 
       # warnings only: scenarios that never run and tested versions without scenarios
       - name: Check scenario coverage
