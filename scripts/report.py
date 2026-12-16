@@ -92,11 +92,9 @@ class Component:
             nfs) else None
 
     def update(self, new):
-        for k, v in new.scenarios.items():
-            if self.scenarios.keys().__contains__(k):
-                self.scenarios[k].update(v)
-            else:
-                self.scenarios[k] = v
+        # a run of these versions replaces their results: a scenario it didn't run (removed, or gated to other versions
+        # since) must not keep its old failures in the report
+        self.scenarios = dict(new.scenarios)
 
     def to_dict(self):
         return {'name': self.name, 'component_type': self.component_type, 'component_version': self.component_version,
@@ -161,12 +159,9 @@ class Scenario:
         return Scenario(self.name, self.status, nft) if any(nft) else None
 
     def update(self, new):
+        # replaces, like Component.update: a test the new run didn't produce must not keep an old failure
         self.status = new.status
-        for k, v in new.tests.items():
-            if self.tests.keys().__contains__(k):
-                self.tests[k].update(v)
-            else:
-                self.tests[k] = v
+        self.tests = dict(new.tests)
 
     def to_dict(self):
         return {'name': self.name, 'status': self.status, 'tests': [t.to_dict() for t in self.tests.values()]}
