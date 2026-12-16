@@ -16,11 +16,36 @@ update_version() {
   && mv /tmp/releases.json generated-files/updated-releases.json
 }
 
+# A release is tagged on GitHub hours before its artifacts are published (1.56.0: tagged 2026-12-14 15:49 UTC, the
+# Spark and Hive jars on Maven Central 2026-12-15 09:31 UTC). Prints what the producers download that isn't published
+# yet for the given version, comma separated; nothing when all of it is.
+ol_artifacts_missing() {
+  local version="$1" missing=()
+  local maven="https://repo1.maven.org/maven2/io/openlineage"
+  for artifact in openlineage-spark_2.12 transports-gcs openlineage-hive; do
+    curl -sfI -o /dev/null "$maven/$artifact/$version/$artifact-$version.jar" > /dev/null || missing+=("$artifact (Maven)")
+  done
+  curl -sf -o /dev/null "https://pypi.org/pypi/openlineage-dbt/$version/json" > /dev/null || missing+=("openlineage-dbt (PyPI)")
+  (IFS=','; echo "${missing[*]}" | sed 's/,/, /g')
+}
+
 ol_version() {
   current_ol=$(jq -r '.[] | select(.name | contains("openlineage")) | .latest_version ' generated-files/releases.json)
   latest_ol=$(curl https://api.github.com/repos/OpenLineage/OpenLineage/releases/latest -s | jq .tag_name -r)
 
+  if [[ ! "$latest_ol" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "::error::Could not get the latest OpenLineage release from GitHub, keeping ${current_ol}"
+    echo "ol_release=${current_ol}" >> $GITHUB_OUTPUT
+    return 1
+  fi
+
   if (( $(version_sum $latest_ol) > $(version_sum $current_ol) )); then
+    unpublished=$(ol_artifacts_missing "$latest_ol")
+    if [[ -n "$unpublished" ]]; then
+      echo "::notice title=OpenLineage ${latest_ol} not published yet::Released on GitHub, but not yet available: ${unpublished}. This run keeps ${current_ol}; a later run picks ${latest_ol} up."
+      echo "ol_release=${current_ol}" >> $GITHUB_OUTPUT
+      return 1
+    fi
     update_version "openlineage" "$latest_ol"
     echo "ol_release=${latest_ol}" >> $GITHUB_OUTPUT
     echo "ol_changed=true" >> $GITHUB_OUTPUT
