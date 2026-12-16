@@ -41,6 +41,10 @@ on:
         description: "Sync the compatibility issues. 'false' for reruns that should only update the report (e.g. a backlog of old version pairs)"
         required: false
         default: 'true'
+      backlog:
+        description: "Set by rerun_backlog.yml: the batches left after this one; dispatched back to it when this run ends"
+        required: false
+        default: ''
 
 permissions:
   actions: read  # pipeline-alarm reads the run's jobs
@@ -305,3 +309,20 @@ jobs:
     uses: ./.github/workflows/pipeline_alarm.yml
     with:
       pending-artifact: updated-pending-runs
+
+  # rerun_backlog.yml runs a backlog one batch (one run of this workflow) at a time: hand the rest back to it
+  continue-backlog:
+    needs: pipeline-alarm
+    if: ${{ always() && github.event.inputs.backlog != '' && github.event.inputs.backlog != '[]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the next batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKLOG: ${{ github.event.inputs.backlog }}
+          PUBLISH: ${{ github.event.inputs.publish || 'true' }}
+        run: |
+          gh workflow run rerun_backlog.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" \
+            -f "batches=$BACKLOG" -f "publish=$PUBLISH"
