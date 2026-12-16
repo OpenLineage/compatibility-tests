@@ -37,6 +37,10 @@ on:
         description: "Publish the results (issues, report, site). 'false' to test pipeline changes from a branch"
         required: false
         default: 'true'
+      notify:
+        description: "Sync the compatibility issues. 'false' for reruns that should only update the report (e.g. a backlog of old version pairs)"
+        required: false
+        default: 'true'
 
 permissions:
   actions: read  # pipeline-alarm reads the run's jobs
@@ -247,7 +251,7 @@ jobs:
     needs:
       - initialize_workflow
       - collect-and-compare-reports
-    if: ${{ !cancelled() && needs.collect-and-compare-reports.result == 'success' && github.event.inputs.publish != 'false' }}
+    if: ${{ !cancelled() && needs.collect-and-compare-reports.result == 'success' && github.event.inputs.publish != 'false' && github.event.inputs.notify != 'false' }}
     uses: ./.github/workflows/notify_maintainers.yml
     with:
       workflow-type: 'release'

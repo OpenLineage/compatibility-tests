@@ -37,13 +37,15 @@ MAX_DETAIL = 600
 MAX_LISTED = 20  # new failures listed in one comment
 
 
-VOLATILE = [(re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "<uuid>"),
+VOLATILE = [(re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?"), "<time>"),
+            (re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "<uuid>"),
             (re.compile(r"\b[0-9a-f]{16,}\b"), "<hex>"),
             (re.compile(r"\d{6,}"), "<n>")]
 
 
 def normalize(detail):
-    """Whitespace, and the IDs and timestamps that differ in every run (a job ID `attempt_timestamp_1747540808813`).
+    """Whitespace, and the IDs and timestamps that differ between runs (a job ID `attempt_timestamp_1747540808813`, the
+    time of the event a consumer couldn't match).
     Short numbers stay: they carry meaning (e.g. "expected 2 result: 1")."""
     text = re.sub(r"\s+", " ", str(detail)).strip()
     for pattern, replacement in VOLATILE:
@@ -52,7 +54,8 @@ def normalize(detail):
 
 
 def fingerprint(details):
-    joined = "\n".join(sorted(normalize(d) for d in details))
+    # distinct messages: a consumer missing 2 or 3 events of the same kind is the same failure
+    joined = "\n".join(sorted({normalize(d) for d in details}))
     return hashlib.sha1(joined.encode()).hexdigest()[:10]
 
 

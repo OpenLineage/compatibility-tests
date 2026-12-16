@@ -293,3 +293,22 @@ def test_flaky_issue_still_gets_comments_for_new_pairs(repo):
 
 def test_labels_from_gh_are_read_as_names():
     assert Issue(1, "t", "b", "OPEN", labels=[{"name": "flaky", "color": "x"}]).labels == ["flaky"]
+
+
+@pytest.mark.parametrize("a, b", [
+    ("jobId: 'attempt_timestamp_1747540808813' is not UUID", "jobId: 'attempt_timestamp_1747627316067' is not UUID"),
+    ("event 2024-11-26T13:05:34.123Z, no matching entity", "event 2024-11-26T13:10:46.981Z, no matching entity"),
+    ("run 0a1b2c3d-1111-2222-3333-444455556666 missing", "run ffffffff-1111-2222-3333-444455556666 missing"),
+])
+def test_ids_and_timestamps_dont_make_a_message_new(a, b):
+    assert issue_sync.normalize(a) == issue_sync.normalize(b)
+
+
+def test_short_numbers_make_a_message_new():
+    assert issue_sync.normalize("expected 2 result: 1") != issue_sync.normalize("expected 3 result: 1")
+
+
+def test_the_same_message_repeated_more_often_is_not_new():
+    one = ["event 2024-11-26T13:10:41.007315Z, no matching entity"]
+    two = one + ["event 2024-11-26T13:10:44.755944Z, no matching entity"]
+    assert issue_sync.fingerprint(one) == issue_sync.fingerprint(two)
