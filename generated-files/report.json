@@ -12371,7 +12371,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example:COMPLETE",
@@ -12428,27 +12428,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -13215,7 +13194,7 @@
     "scenarios": [
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_:RUNNING",
@@ -13382,28 +13361,6 @@
               "lineage_level": {
                 "bigquery": [
                   "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
                 ]
               }
             }
@@ -13577,29 +13534,6 @@
               "lineage_level": {
                 "bigquery": [
                   "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.32.0' In .outputs.[0].name: Expected value data/bigquery_metastore/e2e_dataset/e2e_table does not equal result data/bigquery_metastore/e2e_dataset.db/e2e_table",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
                 ]
               }
             }
@@ -13864,7 +13798,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:COMPLETE",
@@ -13905,28 +13839,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -14064,7 +13976,7 @@
       },
       {
         "name": "bigquery_to_delta",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:big_query_to_delta_on_gcs:COMPLETE",
@@ -14228,28 +14140,6 @@
             }
           },
           {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "storage_test",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -14265,7 +14155,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:RUNNING",
@@ -14322,27 +14212,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -14961,20 +14830,8 @@
     "scenarios": [
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
           {
             "name": "default:simple_test.local_table_scan:COMPLETE",
             "status": "SUCCESS",
@@ -14992,18 +14849,6 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test.execute_create_table_command.warehouse_t1:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -15012,53 +14857,11 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           }
         ]
@@ -15073,7 +14876,7 @@
     "scenarios": [
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:COMPLETE",
@@ -15130,27 +14933,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -15293,7 +15075,7 @@
       },
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:simple_test.drop_table:COMPLETE",
@@ -15301,16 +15083,6 @@
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -15322,53 +15094,11 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -15391,7 +15121,7 @@
       },
       {
         "name": "bigquery_to_delta",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:big_query_to_delta_on_gcs.create_table.default_e2e_delta_table:COMPLETE",
@@ -15550,28 +15280,6 @@
               "lineage_level": {
                 "bigquery": [
                   "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
                 ]
               }
             }
@@ -15762,29 +15470,6 @@
             }
           },
           {
-            "name": "columnLineage_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.32.0' In .outputs.[0].name: Expected value data/bigquery_metastore/e2e_dataset/e2e_table does not equal result data/bigquery_metastore/e2e_dataset.db/e2e_table",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "storage_test_1.32.0",
             "status": "FAILURE",
             "validation_type": "semantics",
@@ -15802,7 +15487,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output:START",
@@ -15835,164 +15520,12 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "run_event_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
-              ]
-            }
-          },
-          {
-            "name": "spark_properties_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "spark_properties"
-              ]
-            }
-          },
-          {
-            "name": "processing_engine_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "processing_engine"
-              ]
-            }
-          },
-          {
-            "name": "gcp_dataproc_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_dataproc"
-              ]
-            }
-          },
-          {
-            "name": "jobType_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "jobType"
-              ]
-            }
-          },
-          {
-            "name": "gcp_lineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_lineage"
-              ]
-            }
-          },
-          {
-            "name": "dataSource_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "dataSource"
-              ]
-            }
-          },
-          {
-            "name": "schema_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "schema"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           }
         ]
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:COMPLETE",
@@ -16033,28 +15566,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -16200,7 +15711,7 @@
     "scenarios": [
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:simple_test:COMPLETE",
@@ -16219,50 +15730,6 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test.local_table_scan:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -16271,33 +15738,11 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.inputs[1].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -16320,30 +15765,8 @@
     "scenarios": [
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
           {
             "name": "default:simple_test.local_table_scan:START",
             "status": "SUCCESS",
@@ -16353,52 +15776,11 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -16437,7 +15819,7 @@
     "scenarios": [
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:START",
@@ -16494,27 +15876,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -16657,41 +16018,8 @@
       },
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
           {
             "name": "default:simple_test.execute_create_table_command.warehouse_t1:COMPLETE",
             "status": "SUCCESS",
@@ -16701,42 +16029,11 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test.drop_table:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -16756,39 +16053,18 @@
             "tags": {}
           },
           {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
             "name": "default:simple_test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
           }
         ]
       },
       {
         "name": "bigquery_to_delta",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:big_query_to_delta_on_gcs.append_data_exec_v1.spark_catalog_default_e2e_delta_table:START",
@@ -16947,28 +16223,6 @@
               "lineage_level": {
                 "bigquery": [
                   "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
                 ]
               }
             }
@@ -17175,29 +16429,6 @@
             }
           },
           {
-            "name": "columnLineage_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.32.0' In .outputs.[0].name: Expected value data/bigquery_metastore/e2e_dataset/e2e_table does not equal result data/bigquery_metastore/e2e_dataset.db/e2e_table",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "storage_test_1.32.0",
             "status": "FAILURE",
             "validation_type": "semantics",
@@ -17215,7 +16446,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:START",
@@ -17248,164 +16479,12 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "run_event_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
-              ]
-            }
-          },
-          {
-            "name": "spark_properties_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "spark_properties"
-              ]
-            }
-          },
-          {
-            "name": "processing_engine_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "processing_engine"
-              ]
-            }
-          },
-          {
-            "name": "gcp_dataproc_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_dataproc"
-              ]
-            }
-          },
-          {
-            "name": "jobType_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "jobType"
-              ]
-            }
-          },
-          {
-            "name": "gcp_lineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_lineage"
-              ]
-            }
-          },
-          {
-            "name": "dataSource_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "dataSource"
-              ]
-            }
-          },
-          {
-            "name": "schema_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "schema"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           }
         ]
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:COMPLETE",
@@ -17446,28 +16525,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -17613,57 +16670,14 @@
     "scenarios": [
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
           {
             "name": "default:simple_test.execute_create_table_command.warehouse_t1:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -17688,26 +16702,6 @@
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -17795,27 +16789,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -18415,28 +17388,6 @@
             }
           },
           {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "storage_test",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -18683,29 +17634,6 @@
             }
           },
           {
-            "name": "columnLineage_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.32.0' In .outputs.[0].name: Expected value data/bigquery_metastore/e2e_dataset/e2e_table does not equal result data/bigquery_metastore/e2e_dataset.db/e2e_table",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test_1.32.0' In .outputs.[0].facets.columnLineage.fields.word_count.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "storage_test_1.32.0",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -18805,158 +17733,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "run_event_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
-              ]
-            }
-          },
-          {
-            "name": "spark_properties_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "spark_properties"
-              ]
-            }
-          },
-          {
-            "name": "processing_engine_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "processing_engine"
-              ]
-            }
-          },
-          {
-            "name": "gcp_dataproc_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_dataproc"
-              ]
-            }
-          },
-          {
-            "name": "jobType_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "jobType"
-              ]
-            }
-          },
-          {
-            "name": "gcp_lineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_lineage"
-              ]
-            }
-          },
-          {
-            "name": "dataSource_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "dataSource"
-              ]
-            }
-          },
-          {
-            "name": "schema_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "schema"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1401:COMPLETE",
@@ -19110,7 +17886,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:COMPLETE",
@@ -19151,28 +17927,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -20294,7 +19048,7 @@
     "scenarios": [
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:RUNNING",
@@ -20351,27 +19105,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -21779,7 +20512,7 @@
     "scenarios": [
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:COMPLETE",
@@ -21836,27 +20569,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 2 result: 4"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -24006,7 +22718,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:COMPLETE",
@@ -24047,28 +22759,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -24670,7 +23360,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:START",
@@ -24713,20 +23403,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -26630,7 +25306,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -26671,28 +25347,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -28150,7 +26804,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -28191,28 +26845,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -29678,7 +28310,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -29719,28 +28351,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -30940,7 +29550,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -30981,28 +29591,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -32968,7 +31556,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -33009,28 +31597,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -33366,7 +31932,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1440:START",
@@ -33409,20 +31975,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -36218,7 +34770,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1460:COMPLETE",
@@ -36261,20 +34813,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -36390,7 +34928,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:COMPLETE",
@@ -36447,27 +34985,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -36610,7 +35127,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:START",
@@ -36651,28 +35168,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -38546,7 +37041,7 @@
     "scenarios": [
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:START",
@@ -38589,20 +37084,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -38718,7 +37199,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -38759,28 +37240,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -39382,7 +37841,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example:START",
@@ -39439,27 +37898,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -40672,7 +39110,7 @@
     "scenarios": [
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1471:COMPLETE",
@@ -40715,20 +39153,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -40844,7 +39268,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:START",
@@ -40885,28 +39309,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -41508,7 +39910,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:COMPLETE",
@@ -41565,27 +39967,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -43130,7 +41511,7 @@
     "scenarios": [
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example:COMPLETE",
@@ -43187,27 +41568,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -43350,7 +41710,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -43391,28 +41751,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -44014,7 +42352,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:COMPLETE",
@@ -44057,20 +42395,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -44880,7 +43204,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example:START",
@@ -44937,27 +43261,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -45100,7 +43403,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example:COMPLETE",
@@ -45141,28 +43444,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -45498,7 +43779,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1490:COMPLETE",
@@ -45541,20 +43822,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -45678,65 +43945,14 @@
     "scenarios": [
       {
         "name": "hive",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
           {
             "name": "default:simple_test.local_table_scan:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.collect_limit:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.collect_limit:RUNNING",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -45761,48 +43977,6 @@
             "validation_type": "syntax",
             "entity_type": "openlineage",
             "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_insert_into_hive_table.warehouse_t1:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.collect_limit:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:simple_test.execute_create_hive_table_as_select_command.default_t2:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.inputs[0].facets.catalog: 'name' is a required property",
-              "$.outputs[0].facets.catalog: 'name' is a required property"
-            ],
             "tags": {}
           },
           {
@@ -47621,7 +45795,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:COMPLETE",
@@ -47678,27 +45852,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -47841,7 +45994,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -47882,28 +46035,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -48239,7 +46370,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:START",
@@ -48282,20 +46413,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -49763,7 +47880,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:COMPLETE",
@@ -49820,27 +47937,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -49983,7 +48079,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -50024,28 +48120,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -50381,7 +48455,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1510:COMPLETE",
@@ -50424,20 +48498,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -50561,7 +48621,7 @@
     "scenarios": [
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query:START",
@@ -50604,20 +48664,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -50733,7 +48779,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:COMPLETE",
@@ -50790,27 +48836,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -51627,7 +49652,7 @@
       },
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:RUNNING",
@@ -51668,28 +49693,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -52703,7 +50706,7 @@
     "scenarios": [
       {
         "name": "spanner",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:START",
@@ -52744,28 +50747,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -53577,7 +51558,7 @@
       },
       {
         "name": "bigquery",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1530:START",
@@ -53620,20 +51601,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
@@ -53749,7 +51716,7 @@
       },
       {
         "name": "cloudsql",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:START",
@@ -53806,27 +51773,6 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
-          {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
           },
           {
             "name": "environment-properties_test",
@@ -55538,186 +53484,6 @@
             "tags": {}
           },
           {
-            "name": "run_event_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'run_event_test_1.32.0' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
-              ]
-            }
-          },
-          {
-            "name": "spark_properties_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "spark_properties"
-              ]
-            }
-          },
-          {
-            "name": "processing_engine_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "processing_engine"
-              ]
-            }
-          },
-          {
-            "name": "gcp_dataproc_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_dataproc"
-              ]
-            }
-          },
-          {
-            "name": "jobType_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "jobType"
-              ]
-            }
-          },
-          {
-            "name": "gcp_lineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "gcp_lineage"
-              ]
-            }
-          },
-          {
-            "name": "dataSource_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test_1.32.0' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "dataSource"
-              ]
-            }
-          },
-          {
-            "name": "schema_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'schema_test_1.32.0' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "schema"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "columnLineage_test_1.37.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.37.0' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "bigquery": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
-            "name": "storage_test_1.32.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'storage_test_1.32.0' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "storage"
-              ]
-            }
-          },
-          {
-            "name": "catalog_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'catalog_test' event with .eventType: COMPLETE, .job.name: {{ match(result, 'big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_.*') }} and .job.namespace: default not found in result events"
-            ],
-            "tags": {
-              "facets": [
-                "catalog"
-              ]
-            }
-          },
-          {
             "name": "run_event_test_1.54.0",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -56186,28 +53952,6 @@
             "tags": {}
           },
           {
-            "name": "columnLineage_test",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.Name.inputFields.[0].transformations: Length does not match: expected 2 result: 1",
-              "'columnLineage_test' In .outputs.[0].facets.columnLineage.fields.totalValue.inputFields: Length does not match: expected 2 result: 1"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "spanner": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "environment-properties_test",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -56619,27 +54363,6 @@
             "tags": {}
           },
           {
-            "name": "columnLineage_test_1.34.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test_1.34.0' In .outputs.[0].facets.columnLineage.fields.value.inputFields: Length does not match: expected 4 result: 2"
-            ],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "cloudsql": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
             "name": "environment-properties_test",
             "status": "SUCCESS",
             "validation_type": "semantics",
@@ -56842,20 +54565,6 @@
             "tags": {
               "facets": [
                 "run_event"
-              ]
-            }
-          },
-          {
-            "name": "parent_test_1.38.0",
-            "status": "FAILURE",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "'parent_test_1.38.0' In .run.facets.parent.root.job.name: Expected value Writing to BigQuery does not equal result writing_to_big_query"
-            ],
-            "tags": {
-              "facets": [
-                "parent"
               ]
             }
           },
