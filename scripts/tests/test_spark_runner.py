@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+import sys
 
 import pytest
 
@@ -222,3 +223,28 @@ def test_stage_fails_when_a_jar_is_not_on_maven(stubs, missing):
     assert result.stdout == ""
     assert f"{missing} could not be downloaded" in result.stderr
     assert not any(c[-1].endswith(missing) for c in recorded("gcloud") if c[1:3] == ["storage", "cp"])
+
+
+def test_stage_snapshots_uploads_the_snapshot_jars_for_every_version(stubs, tmp_path):
+    """--snapshots: dev/dataproc/get_openlineage_jars.py spark --snapshot (python3 stubbed to write the two jars)."""
+    run, recorded = stubs
+    py_dir = tmp_path / "py"
+    py_dir.mkdir()
+    (py_dir / "python3").write_text(f"""#!/bin/bash
+[[ "$1" != *get_openlineage_jars.py ]] && exec {sys.executable} "$@"  # e.g. the stubs recording their calls
+echo "$*" >> "$PY_CALLS"
+path=""; while [[ $# -gt 0 ]]; do [[ "$1" == --path ]] && path="$2"; shift; done
+mkdir -p "$path"; touch "$path/openlineage-spark_2.12-1.57.0-SNAPSHOT.jar" "$path/transports-gcs-1.57.0-SNAPSHOT.jar"
+""")
+    (py_dir / "python3").chmod(0o755)
+    calls = tmp_path / "py_calls"
+    gcloud_dir = next(p for p in tmp_path.iterdir() if p.name == "bin")
+    result = run("stage_openlineage_jars.sh", "--snapshots", "1.32.0", "1.56.0",
+                 env={"PATH": f"{py_dir}:{gcloud_dir}:/usr/bin:/bin", "PY_CALLS": str(calls)})
+    assert result.returncode == 0, result.stderr
+    assert "get_openlineage_jars.py spark --snapshot" in calls.read_text()
+    entry = "openlineage-spark_2.12-1.57.0-SNAPSHOT.jar:transports-gcs-1.57.0-SNAPSHOT.jar"
+    assert result.stdout.strip() == f"1.32.0:{entry};1.56.0:{entry}"
+    uploads = [c[-1] for c in recorded("gcloud") if c[1:3] == ["storage", "cp"]]
+    assert uploads == ["gs://open-lineage-e2e/jars/openlineage-spark_2.12-1.57.0-SNAPSHOT.jar",
+                       "gs://open-lineage-e2e/jars/transports-gcs-1.57.0-SNAPSHOT.jar"]

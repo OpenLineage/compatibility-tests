@@ -5,8 +5,8 @@
 # as expected by runner/create_cluster.sh --openlineage-jars and runner/run_scenarios.sh.
 #
 # Released jars are downloaded from Maven and uploaded only when they are missing from the directory.
-# With --snapshots the jars of the latest OpenLineage build are uploaded (replacing the previous build with
-# the same snapshot version) and used for every version; a jar missing from the build falls back to the release.
+# With --snapshots the newest snapshots of OpenLineage's main (from Sonatype, dev/dataproc/get_openlineage_jars.py)
+# are uploaded, replacing the previous snapshot with the same version, and used for every version.
 
 set -euo pipefail
 
@@ -55,11 +55,8 @@ release_jar() {
 snapshot_spark=""
 snapshot_gcs=""
 if [[ "$snapshots" == "true" ]]; then
-  mkdir -p "$download_dir/snapshots"
-  python "$(dirname "$0")/../../../scripts/get_latest_unreleased_artifact.py" \
-    --path="$download_dir/snapshots" \
-    --skip-java=true --skip-flink=true --skip-sql=true --skip-extensions=true \
-    --skip-gcp-lineage=true --skip-s3=true >&2
+  python3 "$(dirname "$0")/../../../dev/dataproc/get_openlineage_jars.py" spark --snapshot \
+    --path "$download_dir/snapshots" > /dev/null
   snapshot_spark=$(cd "$download_dir/snapshots" && ls openlineage-spark_2.12-*.jar 2> /dev/null | head -n 1 || true)
   snapshot_gcs=$(cd "$download_dir/snapshots" && ls transports-gcs-*.jar 2> /dev/null | head -n 1 || true)
   for file in $snapshot_spark $snapshot_gcs; do

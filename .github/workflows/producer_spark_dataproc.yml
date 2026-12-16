@@ -14,7 +14,7 @@ on:
         description: "JSON with 'component_version' (spark releases) and 'openlineage_versions' lists, each spark release gets one cluster running all openlineage versions"
         type: string
       get-latest-snapshots:
-        description: "Should the artifact be downloaded from maven repo or circleci"
+        description: "test the newest snapshot of OpenLineage's main instead of the matrix's releases"
         type: string
       update-baseline:
         description: "Store each validated pair's events as the baseline the PR checks re-validate (release check only)"
@@ -48,7 +48,6 @@ jobs:
       - name: Stage OL jars in GCS
         id: stage
         run: |
-          pip install requests
           snapshots=''
           [[ '${{ inputs.get-latest-snapshots }}' != 'true' ]] || snapshots='--snapshots'
           openlineage_jars=$(producer/spark_dataproc/runner/stage_openlineage_jars.sh $snapshots \

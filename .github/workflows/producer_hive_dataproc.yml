@@ -13,7 +13,7 @@ on:
         description: "release tag of OpenLineage to use"
         type: string
       get-latest-snapshots:
-        description: "Should the artifact be downloaded from maven repo or circleci"
+        description: "test the newest snapshot of OpenLineage's main instead of the ol_release jar"
         type: string
       update-baseline:
         description: "Store the validated events as the baseline the PR checks re-validate (release check only)"
@@ -44,20 +44,16 @@ jobs:
         with:
           credentials_json: '${{ secrets.gcpKey }}'
 
-      - name: Get OL artifacts
+      # the release from Maven Central, or the newest snapshot of OpenLineage's main from Sonatype
+      # (the GCS transport is a fixed snapshot, see the cluster below)
+      - name: Get the openlineage-hive jar
         id: get-ol-artifacts
         if: ${{ steps.init.outputs.scenarios }}
-        uses: ./.github/actions/get_openlineage_artifacts
-        with:
-          version: ${{ inputs.ol_release }}
-          get-latest-snapshots: ${{ inputs.get-latest-snapshots }}
-          skip-java: 'true'
-          skip-spark: 'true'
-          skip-flink: 'true'
-          skip-s3: 'true'
-          skip-gcp-lineage: 'true'
-          skip-sql: 'true'
-          skip-gcs: 'true'  # see GCS_TRANSPORT_JAR below
+        run: |
+          which=(--version "${{ inputs.ol_release }}")
+          [[ '${{ inputs.get-latest-snapshots }}' != 'true' ]] || which=(--snapshot)
+          jar=$(python3 dev/dataproc/get_openlineage_jars.py hive "${which[@]}" --path /tmp/openlineage_jars)
+          echo "hive=$jar" >> "$GITHUB_OUTPUT"
 
       - name: Upload openlineage hive integration to GCS
         id: upload-hive-integration

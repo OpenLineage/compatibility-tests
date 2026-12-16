@@ -13,8 +13,8 @@ source "$REPO_ROOT/dev/defaults.env"
 
 # Temporary: released transports-gcs 1.40.0-1.55.0 break Hive on Dataproc (half-relocated Woodstox stops HiveServer2,
 # the bundled Conscrypt native library aborts the Tez AM). This snapshot has both fixed. Once a release has the fix
-# (1.56.0?), drop the default: CI passes the matching transport (get-ol-artifacts' gcs output) and
-# run_hive_dataproc_tests.sh downloads it from Maven like the hive jar.
+# (not 1.56.0), drop the default: add transports-gcs to the hive jars of dev/dataproc/get_openlineage_jars.py, pass
+# it from CI, and have run_hive_dataproc_tests.sh download it from Maven like the hive jar.
 DEFAULT_GCS_TRANSPORT_JAR="gs://open-lineage-e2e/jars/transports-gcs-1.56.0-SNAPSHOT-conscrypt-fix.jar"
 
 usage() {
