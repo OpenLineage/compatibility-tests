@@ -10,10 +10,15 @@ from conftest import REPO_ROOT
 SCRIPT = REPO_ROOT / "dev" / "dataproc" / "dataproc_workflow.py"
 
 
-def parse(argv, monkeypatch):
+def load():
     spec = importlib.util.spec_from_file_location("dataproc_workflow", SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+def parse(argv, monkeypatch):
+    module = load()
     parsed = {}
     monkeypatch.setattr(module.asyncio, "run", lambda coro: (parsed.setdefault("coro", coro), coro.close()))
     monkeypatch.setattr(sys, "argv", ["dataproc_workflow.py", *argv])
@@ -45,3 +50,12 @@ def test_subcommand_help(command):
 ])
 def test_ci_invocations_parse(argv, handler, monkeypatch):
     assert parse(argv, monkeypatch) == handler
+
+
+@pytest.mark.parametrize("value, expected", [
+    ("", {}),
+    ("a=1,b=x=y", {"a": "1", "b": "x=y"}),
+    ("^#^spark:p=a,b,c#other=1", {"spark:p": "a,b,c", "other": "1"}),
+])
+def test_parse_spark_properties(value, expected):
+    assert load().parse_spark_properties(value) == expected

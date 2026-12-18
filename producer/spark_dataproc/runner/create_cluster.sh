@@ -91,7 +91,15 @@ for script in "$REPO_ROOT/dev/dataproc/install_jars.sh" "$SPARK_DIR/runner/cloud
   init_actions+="${init_actions:+,}$("$REPO_ROOT/dev/dataproc/gcs_upload.sh" --force "$script" "$scripts_dir")"
 done
 
+# the release's cluster properties, '#'-separated as their values may contain commas. 3.1.3 (image 2.0, Java 8): Spark's
+# builtin Hive client loads every jar of the driver classpath again in its own classloader, sharing only some prefixes
+# with Spark; OpenLineage, which looks for extension providers through every thread's classloader, can then pick the
+# BigQuery connector's provider from the Hive one ("SparkBigQueryLineageProvider not a subtype", no events). Sharing
+# io.openlineage and com.google.cloud.spark.bigquery (after Spark's default JDBC prefixes) avoids the second copy.
+properties=$(jq -r '.properties // {} | to_entries | map("\(.key)=\(.value)") | join("#")' <<< "$release")
+
 args=(--cluster-name "$cluster_name" --image-version "$image" --metadata "$metadata" --init-actions "$init_actions"
       --master-machine-type "$(jq -r '.master_machine_type' "$CLUSTER_JSON")" --project "$GCP_PROJECT" --region "$GCP_REGION")
+[[ -n "$properties" ]] && args+=(--properties "^#^$properties")
 [[ -n "$credentials_file" ]] && args+=(--credentials-file "$credentials_file")
 "$REPO_ROOT/dev/dataproc/create_cluster.sh" "${args[@]}"

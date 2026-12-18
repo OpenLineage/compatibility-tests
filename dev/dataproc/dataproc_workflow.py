@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import time
 import typing
 
@@ -525,11 +526,16 @@ def get_gcp_credentials(credentials_file: typing.Optional[str] = None) -> Creden
 
 def parse_spark_properties(spark_properties_str: str) -> typing.Dict[str, str]:
     """
-    Parses spark properties from a string.
+    Parses spark properties from a string: key=value pairs separated by commas or, for values with commas, by
+    the delimiter of a ^<delimiter>^ prefix (as in gcloud), e.g. ^#^a=1,2#b=3.
     """
     properties = {}
+    delimiter = ","
+    if spark_properties_str and (match := re.match(r"\^(.)\^", spark_properties_str)):
+        delimiter = match.group(1)
+        spark_properties_str = spark_properties_str[match.end():]
     if spark_properties_str:
-        for item in spark_properties_str.split(","):
+        for item in spark_properties_str.split(delimiter):
             key_value = item.split("=", 1)
             if len(key_value) == 2:
                 key, value = key_value
