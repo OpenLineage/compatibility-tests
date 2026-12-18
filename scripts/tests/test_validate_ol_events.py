@@ -40,14 +40,18 @@ def env(tmp_path):
     write_json(specs / "BoomRunFacet.json", {"$id": "https://openlineage.io/spec/facets/1-0-0/BoomRunFacet.json",
                                               "properties": {"boom": {"$ref": "#/$defs/missing"}}})
 
+    # a facet that needs a "type", like the catalog facet some releases emit without one
+    write_json(specs / "StrictRunFacet.json", {"$id": "https://openlineage.io/spec/facets/1-0-0/StrictRunFacet.json",
+                                                "properties": {"strict": {"type": "object", "required": ["type"]}}})
+
     class Env:
         root = tmp_path
         producer = tmp_path / "producer"
         events = tmp_path / "events"
 
         @staticmethod
-        def scenario(name, tests=None, component_versions=None, openlineage_versions=None, expected=None):
-            config = {"tests": tests or []}
+        def scenario(name, tests=None, component_versions=None, openlineage_versions=None, expected=None, **extra):
+            config = {"tests": tests or [], **extra}
             if component_versions:
                 config["component_versions"] = component_versions
             if openlineage_versions:
@@ -250,3 +254,67 @@ def test_selected_scenario_without_events_still_fails(env):
 
     assert by_name(scenarios["picked"])["events"]["status"] == "FAILURE"
     assert scenarios["other"]["status"] == "SUCCESS"
+
+
+STRICT_KNOWN = {"strict": {"min": "1.39.0", "max": "1.40.0", "reason": "emits strict without its type"}}
+
+
+def strict_scenario(env, **config):
+    # emits the strict facet without its type; strict_test expects one, run_test doesn't look at it
+    env.scenario("known", tests=[semantic_test("run_test"),
+                                 {"name": "strict_test", "path": "events/strict_test.json", "tags": {"facets": ["strict"]}}],
+                 expected={"run_test.json": run_event(),
+                           "strict_test.json": run_event(run_facets={"strict": {"type": "x"}})}, **config)
+    env.emitted("known", "e.json", run_event(run_facets={"strict": {"other": 1}}))
+
+
+def test_known_failure_is_neither_syntax_checked_nor_tested(env):
+    strict_scenario(env, known_failures=STRICT_KNOWN)
+
+    scenarios = env.validate()
+
+    tests = by_name(scenarios["known"])
+    assert tests["ns:job:COMPLETE"]["status"] == "SUCCESS"
+    assert tests["run_test"]["status"] == "SUCCESS"
+    assert "strict_test" not in tests
+    assert scenarios["known"]["status"] == "SUCCESS"
+
+
+def test_known_failure_outside_its_versions_still_fails(env):
+    strict_scenario(env, known_failures={"strict": {"min": "1.30.0", "max": "1.39.0"}})
+
+    scenarios = env.validate()
+
+    tests = by_name(scenarios["known"])
+    assert tests["ns:job:COMPLETE"]["status"] == "FAILURE"
+    assert tests["ns:job:COMPLETE"]["details"] == ["$.run.facets.strict: 'type' is a required property"]
+    assert tests["semantics"]["status"] == "SKIPPED"
+
+
+def test_known_failure_without_max_covers_later_versions(env):
+    strict_scenario(env, known_failures={"strict": {"min": "1.39.0"}})
+
+    scenarios = env.validate()
+
+    assert scenarios["known"]["status"] == "SUCCESS"
+
+
+def test_known_failure_hides_only_its_own_facet(env):
+    strict_scenario(env, known_failures=STRICT_KNOWN)
+    env.emitted("known", "e.json", run_event(run_facets={"strict": {"other": 1}, "boom": {"boom": 1}}))
+
+    scenarios = env.validate()
+
+    event = by_name(scenarios["known"])["ns:job:COMPLETE"]
+    assert event["status"] == "FAILURE"
+    assert all("boom" in d for d in event["details"])
+
+
+def test_known_failure_versions_follow_the_release_on_a_snapshot_spec(env, tmp_path):
+    (tmp_path / "specs" / OL).rename(tmp_path / "specs" / "main")
+    strict_scenario(env, known_failures=STRICT_KNOWN)
+
+    scenarios = env.validate(f"--openlineage_release={OL}", ol="main")
+
+    assert scenarios["known"]["status"] == "SUCCESS"
+    assert "strict_test" not in by_name(scenarios["known"])

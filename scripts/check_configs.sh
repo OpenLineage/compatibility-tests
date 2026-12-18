@@ -26,7 +26,8 @@ validate_producer_config() {
     local valid_structure=$(jq -e '
         .tests and
         (all(.tests[]; .name and .path and
-            (.tags | .facets)))' "$config_file")
+            (.tags | .facets))) and
+        (all((.known_failures // {})[]; type == "object" and (.reason | type == "string") and (.min or .max)))' "$config_file")
 
     if [[ "$valid_structure" != "true" ]]; then
         echo "Invalid producer config structure in: $config_file"

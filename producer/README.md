@@ -50,6 +50,30 @@ The `tags` field is used to specify the different kinds of tags `min_version`, `
 if the version of OpenLineage used in tests in outside of the range specified by these values, the test will be skipped.
 `producer` and `facets` are tags used to define what part of OpenLineage compatibility is being tested i.e. which facets
 are supported by the consumer and how extensive the data lineage is supported.
+
+Two scenario-level keys leave a facet out of the validation for some OpenLineage versions:
+
+```json
+{
+  "unchecked_facets": {
+    "dbt_run": ["1.40.0", "1.40.1"]
+  },
+  "known_failures": {
+    "catalog": {
+      "min": "1.33.0",
+      "max": "1.33.0",
+      "reason": "OpenLineage 1.33.0 emits the catalog facet without its required type (fixed in 1.34.0)"
+    }
+  }
+}
+```
+
+- `unchecked_facets`: the facet can't be checked against the spec of the listed versions (e.g. the schema OpenLineage
+  shipped there is broken). Its syntax check is skipped; the semantic tests still run.
+- `known_failures`: the facet is known not to work from `min` to `max` (either can be left out). It is neither
+  syntax-checked nor tested: the semantic tests that tag it in `tags.facets` don't run, so the facet doesn't show as
+  supported for those versions, and the rest of the scenario is still validated. Say why in `reason`.
+
 ## Testing a scenario before committing
 
 Each producer can run its scenarios on your machine the same way CI does, with the helpers in [`dev/`](../dev/README.md)

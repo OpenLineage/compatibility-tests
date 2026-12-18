@@ -17,10 +17,11 @@ from jsonschema import RefResolver
 
 class OLSyntaxValidator:
 
-    def __init__(self, schema_validators, unchecked_facets=None, openlineage_version=None):
+    def __init__(self, schema_validators, unchecked_facets=None, openlineage_version=None, known_failures=None):
         self.schema_validators = schema_validators
         self.unchecked_facets = unchecked_facets or {}
         self.openlineage_version = openlineage_version
+        self.known_failures = known_failures or set()
 
     @staticmethod
     def is_custom_facet(facet, schema_type):
@@ -48,7 +49,7 @@ class OLSyntaxValidator:
         return {tag: cls.get_validator(spec_path, tag) for tag in tags}
 
     @classmethod
-    def get_validator(cls, spec_path, tag, unchecked_facets=None):
+    def get_validator(cls, spec_path, tag, unchecked_facets=None, known_failures=None):
         file_paths = listdir(join(spec_path, tag))
         facet_schemas = { path: load_json(join(spec_path, tag, path)) for path in file_paths if cls.is_facet(path) }
         spec_schema = next(load_json(join(spec_path, tag, path)) for path in file_paths if path.__contains__('OpenLineage.json'))
@@ -66,10 +67,13 @@ class OLSyntaxValidator:
                 print(f"WARNING: Cannot create schema validator for '{path}' due to missing key:", e)
 
         schema_validators['core'] = Draft202012Validator(spec_schema)
-        return cls(schema_validators, unchecked_facets, tag)
+        return cls(schema_validators, unchecked_facets, tag, known_failures)
 
     def validate_entity(self, instance, schema_type, name):
         # Check if this facet should be skipped for the current version
+        if schema_type in self.known_failures:
+            print(f"Skipping validation for facet '{schema_type}' (known_failures)")
+            return []
         if self.should_skip_facet(schema_type):
             print(f"Skipping validation for facet '{schema_type}' in version {self.openlineage_version} (unchecked_facets)")
             return []
@@ -205,10 +209,23 @@ def all_tests_succeeded(syntax_tests):
     return not any(t.status == "FAILURE" for t in syntax_tests.values())
 
 
+def known_failures(config, openlineage_version):
+    """The facets the scenario's known_failures list for this OpenLineage version: neither syntax-checked nor tested.
+
+    "known_failures": {"<facet>": {"min": "<version>", "max": "<version>", "reason": "<why it fails>"}}
+    """
+    return {facet for facet, known in config.get('known_failures', {}).items()
+            if release_between(openlineage_version, known.get('min'), known.get('max'))}
+
+
 def get_expected_events(producer_dir, component, scenario_name, config, component_version, openlineage_version):
     test_events = []
+    skipped = known_failures(config, openlineage_version)
     for test in config['tests']:
-        if check_versions(component_version, openlineage_version, test):
+        tested_facets = skipped.intersection(test.get('tags', {}).get('facets', []))
+        if tested_facets:
+            print(f"Skipping semantic test '{test['name']}': tests {', '.join(sorted(tested_facets))} (known_failures)")
+        elif check_versions(component_version, openlineage_version, test):
             filepath = join(producer_dir, component, 'scenarios', scenario_name, test['path'])
             body = load_json(filepath)
             test_events.append((test['name'], body, test['tags']))
@@ -327,7 +344,8 @@ def validate_producer_scenario(base_dir, producer_dir, spec_dirs, component, com
         return {'events': failure('events', 'syntax', 'scenario produced no events')}
 
     validator = OLSyntaxValidator.get_validator(spec_path=spec_dirs, tag=openlineage_version,
-                                                unchecked_facets=config.get('unchecked_facets'))
+                                                unchecked_facets=config.get('unchecked_facets'),
+                                                known_failures=known_failures(config, gating_version))
     tests = validate_scenario_syntax(result_events, validator, config)
     expected = get_expected_events(producer_dir, component, scenario_name, config, component_version, gating_version)
     if not all_tests_succeeded(tests):
