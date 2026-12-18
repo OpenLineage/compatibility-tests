@@ -21,19 +21,6 @@
         "gs://open-lineage-e2e/jars/iceberg-gcp-bundle-1.10.0.jar",
         "gs://open-lineage-e2e/jars/iceberg-bigquery-1.10.0.jar"
       ]
-    },
-    "3.3.2": {
-      "image": "2.1-ubuntu20",
-      "spark_short": "3.3",
-      "jars": []
-    },
-    "3.1.3": {
-      "image": "2.0-ubuntu18",
-      "spark_short": "3.1",
-      "jars": [],
-      "properties": {
-        "spark:spark.sql.hive.metastore.sharedPrefixes": "com.mysql.jdbc,org.postgresql,com.microsoft.sqlserver,oracle.jdbc,io.openlineage,com.google.cloud.spark.bigquery"
-      }
     }
   }
 }
