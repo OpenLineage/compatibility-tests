@@ -119,6 +119,19 @@ def test_create_cluster_for_3_1_3_stages_the_connector(stubs):
     assert metadata(create)["SPARK_BQ_CONNECTOR_URL"] == "gs://mine/jars/spark-3.1-bigquery-0.42.0.jar"
     assert not any("iceberg" in j or "delta" in j for j in jars)
     assert metadata(create)["MASTER_JARS"].startswith("/opt/openlineage/1.32.0=gs://mine/jars/")
+    # Java 8: the Hive client loader must not load its own OpenLineage and BigQuery connector classes
+    assert option(create, "--cluster-properties") == (
+        "^#^spark:spark.sql.hive.metastore.sharedPrefixes="
+        "com.mysql.jdbc,org.postgresql,com.microsoft.sqlserver,oracle.jdbc,io.openlineage,com.google.cloud.spark.bigquery")
+
+
+def test_create_cluster_sets_no_properties_for_releases_without_them(stubs):
+    run, recorded = stubs
+    result = run("create_cluster.sh", "--spark-release", "3.5.1", "--cluster-name", "c1", "--openlineage-jars", OL_JARS)
+    assert result.returncode == 0, result.stderr
+
+    [create] = recorded("python")
+    assert "--cluster-properties" not in create
 
 
 @pytest.mark.parametrize("args, message", [
