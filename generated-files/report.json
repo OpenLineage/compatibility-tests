@@ -6470,7 +6470,7 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1330:START",
+            "name": "default:writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_:RUNNING",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6486,7 +6486,15 @@
             "tags": {}
           },
           {
-            "name": "default:writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_:COMPLETE",
+            "name": "default:writing_to_big_query.execute_save_into_data_source_command.e2e_dataset_wordcount_output_351_1330:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:writing_to_big_query:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6502,14 +6510,6 @@
             "tags": {}
           },
           {
-            "name": "default:writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_:RUNNING",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
             "name": "default:writing_to_big_query:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -6518,7 +6518,7 @@
             "tags": {}
           },
           {
-            "name": "default:writing_to_big_query:COMPLETE",
+            "name": "default:writing_to_big_query.adaptive_spark_plan._spark-bigquery-application_:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6664,23 +6664,7 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "default:big_query_to_delta_on_gcs.create_table.default_e2e_delta_table_351_1330:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:big_query_to_delta_on_gcs.create_table.default_e2e_delta_table_351_1330:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:big_query_to_delta_on_gcs.append_data_exec_v1.spark_catalog_default_e2e_delta_table_351_1330:COMPLETE",
+            "name": "default:big_query_to_delta_on_gcs.append_data_exec_v1.spark_catalog_default_e2e_delta_table_351_1330:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6704,7 +6688,23 @@
             "tags": {}
           },
           {
-            "name": "default:big_query_to_delta_on_gcs.append_data_exec_v1.spark_catalog_default_e2e_delta_table_351_1330:START",
+            "name": "default:big_query_to_delta_on_gcs.create_table.default_e2e_delta_table_351_1330:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:big_query_to_delta_on_gcs.create_table.default_e2e_delta_table_351_1330:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:big_query_to_delta_on_gcs.append_data_exec_v1.spark_catalog_default_e2e_delta_table_351_1330:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6859,8 +6859,16 @@
       },
       {
         "name": "bigquery_to_iceberg",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
+          {
+            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
           {
             "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.atomic_replace_table_as_select.e2e_dataset_e2e_table_351_1330:COMPLETE",
             "status": "SUCCESS",
@@ -6870,25 +6878,7 @@
             "tags": {}
           },
           {
-            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_351_1330:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'type' is a required property"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.atomic_replace_table_as_select.e2e_dataset_e2e_table_351_1330:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog:START",
+            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_351_1330:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6904,24 +6894,164 @@
             "tags": {}
           },
           {
-            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_351_1330:START",
-            "status": "FAILURE",
+            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.append_data.gcp_iceberg_catalog_e2e_dataset_e2e_table_351_1330:COMPLETE",
+            "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
-            "details": [
-              "$.outputs[0].facets.catalog: 'type' is a required property"
-            ],
+            "details": [],
             "tags": {}
           },
           {
-            "name": "semantics",
-            "status": "SKIPPED",
+            "name": "default:big_query_to_iceberg_with_big_query_metastore_catalog.atomic_replace_table_as_select.e2e_dataset_e2e_table_351_1330:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "run_event_test_1.32.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "semantic checks skipped because syntax validation failed"
-            ],
-            "tags": {}
+            "details": [],
+            "tags": {
+              "facets": [
+                "run_event"
+              ]
+            }
+          },
+          {
+            "name": "parent_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "parent"
+              ]
+            }
+          },
+          {
+            "name": "spark_properties_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "spark_properties"
+              ]
+            }
+          },
+          {
+            "name": "processing_engine_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "processing_engine"
+              ]
+            }
+          },
+          {
+            "name": "gcp_dataproc_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "gcp_dataproc"
+              ]
+            }
+          },
+          {
+            "name": "jobType_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "jobType"
+              ]
+            }
+          },
+          {
+            "name": "gcp_lineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "gcp_lineage"
+              ]
+            }
+          },
+          {
+            "name": "dataSource_test_1.32.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataSource"
+              ]
+            }
+          },
+          {
+            "name": "schema_test_1.32.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "bigquery": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "columnLineage_test_1.32.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "bigquery": [
+                  "dataset",
+                  "column",
+                  "transformation"
+                ]
+              }
+            }
+          },
+          {
+            "name": "storage_test_1.32.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "storage"
+              ]
+            }
           }
         ]
       },
@@ -6929,14 +7059,6 @@
         "name": "cloudsql",
         "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:RUNNING",
             "status": "SUCCESS",
@@ -6947,14 +7069,6 @@
           },
           {
             "name": "default:spark_cloud_sql_example.deserialize_to_object:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:spark_cloud_sql_example:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -6979,6 +7093,22 @@
           },
           {
             "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:spark_cloud_sql_example:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:spark_cloud_sql_example.execute_save_into_data_source_command.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -7148,15 +7278,7 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:RUNNING",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -7180,7 +7302,39 @@
             "tags": {}
           },
           {
-            "name": "default:hive_insert_test.collect_limit:RUNNING",
+            "name": "default:hive_insert_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -7204,6 +7358,14 @@
             "tags": {}
           },
           {
+            "name": "default:hive_insert_test.collect_limit:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t1:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -7213,38 +7375,6 @@
           },
           {
             "name": "default:hive_insert_test.drop_table:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:hive_insert_test.collect_limit:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:hive_insert_test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -7398,7 +7528,7 @@
             "tags": {}
           },
           {
-            "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:START",
+            "name": "default:spark_spanner_example:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -7406,7 +7536,7 @@
             "tags": {}
           },
           {
-            "name": "default:spark_spanner_example:COMPLETE",
+            "name": "default:spark_spanner_example.adaptive_spark_plan.root_output:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
