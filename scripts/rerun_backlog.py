@@ -40,9 +40,10 @@ def version_key(v):
 
 
 def plain_release(v):
+    """x.y.z (OpenLineage, Spark) or x.y (Dataproc versions), not a snapshot or tag."""
     try:
         version_key(v)
-        return len(v.split(".")) == 3
+        return len(v.split(".")) in (2, 3)
     except (AttributeError, ValueError):
         return False
 
