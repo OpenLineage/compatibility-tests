@@ -1,4 +1,3 @@
-from compare_releases import max_version, min_version
 
 
 class Report:
@@ -143,13 +142,6 @@ class Scenario:
                 summary.add(tags.get('facets', []), tags.get('input'), component_version, openlineage_version)
 
         return summary
-
-    def update_facet_versions(self, f, entity, max_ver, min_ver):
-        if entity.get(f) is None:
-            entity[f] = {'max_version': max_ver, 'min_version': min_ver}
-        else:
-            entity[f]['max_version'] = max_version(max_ver, entity[f].get('max_version'))
-            entity[f]['min_version'] = min_version(min_ver, entity[f].get('min_version'))
 
     def get_new_failures(self, old):
         if self.status == 'SUCCESS':
