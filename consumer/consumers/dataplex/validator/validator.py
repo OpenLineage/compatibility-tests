@@ -181,7 +181,7 @@ class Validator:
         tests.extend(Validator.compare_by_display_name(processes_expected, processes_state, 'process'))
         tests.extend(Validator.compare_by_display_name(runs_expected, runs_state, 'run'))
         tests.extend(Validator.compare_by_start_time(events_expected, events_state, 'lineage_event'))
-        tests.extend(Validator.compare_by_start_time(links_expected, links, 'link'))
+        tests.extend(Validator.compare_links(links_expected, links))
         return Scenario.simplified(scenario, tests)
 
     @staticmethod
@@ -201,6 +201,29 @@ class Validator:
                 else:
                     details.append(f"{entity_type} {label}, no matching entity")
             results.append(Test.simplified(entity_type, 'semantics', entity_type, details, v['tags']))
+        return results
+
+    @staticmethod
+    def compare_links(expected, result):
+        # Dataplex keeps one link per source and target and builds it asynchronously from every event carrying it;
+        # its times depend on how many of those events it has processed yet, so links are matched by their endpoints
+        # and their times are not compared (lineage_event checks the event times)
+        def endpoints(link):
+            return link['source']['fully_qualified_name'], link['target']['fully_qualified_name']
+
+        results = []
+        for k, v in expected.items():
+            details = []
+            for exp in v['body']:
+                untimed = {key: value for key, value in exp.items() if key not in ('start_time', 'end_time')}
+                matched = [r for r in result if endpoints(r) == endpoints(exp)]
+                if len(matched) > 0:
+                    d = [diff(untimed, match, "") for match in matched]
+                    diffs = [] if any(len(e) == 0 for e in d) else d[0]
+                else:
+                    diffs = ["link {} -> {}, no matching entity".format(*endpoints(exp))]
+                details.extend(diffs)
+            results.append(Test.simplified('link', 'semantics', 'link', details, v['tags']))
         return results
 
     @staticmethod
