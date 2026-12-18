@@ -4,11 +4,10 @@ import json
 
 
 def higher_than(v1, v2):
+    """v1, v2: {major, minor, patch}, with string parts (as in spec_versions.json)."""
     if v2 is None:
         return True
-    left = 1000000 * v1['major'] + 1000 * v1['minor'] + v1['patch']
-    right = 1000000 * v2['major'] + 1000 * v2['minor'] + v2['patch']
-    return left > right
+    return [int(v1[p]) for p in ('major', 'minor', 'patch')] > [int(v2[p]) for p in ('major', 'minor', 'patch')]
 
 
 def parse_id_field(data):
@@ -64,7 +63,7 @@ def main():
     specs = {k: v for spec in parsed for k, v in spec.items()}
     if any(higher_than(v, latest.get(s)) for s, v in specs.items()):
         with open(new_versions_path, 'w') as f:
-            json.dump(specs, f)
+            json.dump(specs, f, indent=2)  # replaces spec_versions.json, kept readable
 
 
 if __name__ == "__main__":
