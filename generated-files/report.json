@@ -2389,119 +2389,11 @@
     "openlineage_version": "",
     "scenarios": [
       {
-        "name": "spark_dataproc_bigquery_shakespare",
-        "status": "SUCCESS",
-        "tests": [
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:RUNNING",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan:RUNNING",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:shakespeare_on_spark.adaptive_spark_plan:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          }
-        ]
-      },
-      {
-        "name": "simple_run_event",
-        "status": "SUCCESS",
-        "tests": [
-          {
-            "name": "job_namespace:job_name:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          }
-        ]
-      },
-      {
         "name": "spark_dataproc_simple_producer_test_complete",
         "status": "SUCCESS",
         "tests": [
           {
             "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:RUNNING",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:cl_i_test_application.execute_create_table_command.warehouse_t1:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:cl_i_test_application.drop_table:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2517,6 +2409,38 @@
             "tags": {}
           },
           {
+            "name": "default:cl_i_test_application.execute_create_hive_table_as_select_command.default_t2:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:cl_i_test_application.drop_table:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:cl_i_test_application.drop_table:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:cl_i_test_application:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t1:RUNNING",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -2525,7 +2449,15 @@
             "tags": {}
           },
           {
-            "name": "default:cl_i_test_application.execute_create_hive_table_as_select_command.default_t2:START",
+            "name": "default:cl_i_test_application:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:cl_i_test_application.execute_create_table_command.warehouse_t1:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2549,14 +2481,6 @@
             "tags": {}
           },
           {
-            "name": "default:cl_i_test_application:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
             "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -2565,277 +2489,7 @@
             "tags": {}
           },
           {
-            "name": "default:cl_i_test_application:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "default:cl_i_test_application.drop_table:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          }
-        ]
-      },
-      {
-        "name": "airflow",
-        "status": "SUCCESS",
-        "tests": [
-          {
-            "name": "airflow:gcs_hook.compose_task:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.rewrite_task:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.download_to_data:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_from_data:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.copy_task:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_from_data:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.delete:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.copy_task:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_from_file:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_from_file:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.upload:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.upload:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.download_to_file:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_for_deletion:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.download_to_data:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:dag.task_0:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.compose_task:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.copy:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:dag:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.rewrite_task:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.upload_for_deletion:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.download_to_file:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:dag:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.download:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:gcs_hook.delete:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.download:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:dag.task_0:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "airflow:BQ.copy:COMPLETE",
+            "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2849,7 +2503,15 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_hive_table_as_select_command.default_tbl1:START",
+            "name": "testColumnLevelLineage:open_lineage_integration_create_table:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_table_command.cll_test_cll_source1:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2865,7 +2527,23 @@
             "tags": {}
           },
           {
-            "name": "testColumnLevelLineage:open_lineage_integration_create_table:COMPLETE",
+            "name": "testColumnLevelLineage:open_lineage_integration_create_table:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_hive_table_as_select_command.default_tbl1:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_hive_table_as_select_command.default_tbl1:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2887,9 +2565,29 @@
             "entity_type": "openlineage",
             "details": [],
             "tags": {}
-          },
+          }
+        ]
+      },
+      {
+        "name": "simple_run_event",
+        "status": "SUCCESS",
+        "tests": [
           {
-            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_hive_table_as_select_command.default_tbl1:RUNNING",
+            "name": "job_namespace:job_name:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          }
+        ]
+      },
+      {
+        "name": "spark_dataproc_bigquery_shakespare",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2897,7 +2595,7 @@
             "tags": {}
           },
           {
-            "name": "testColumnLevelLineage:open_lineage_integration_create_table:START",
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2905,7 +2603,47 @@
             "tags": {}
           },
           {
-            "name": "testColumnLevelLineage:open_lineage_integration_create_table.execute_create_table_command.cll_test_cll_source1:START",
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:shakespeare_on_spark:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:shakespeare_on_spark:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:shakespeare_on_spark.adaptive_spark_plan.outputs_1729097570970:RUNNING",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -2919,14 +2657,6 @@
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
             "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:RUNNING",
             "status": "SUCCESS",
             "validation_type": "syntax",
@@ -2935,7 +2665,277 @@
             "tags": {}
           },
           {
+            "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "default:cl_i_test_application.execute_insert_into_hive_table.warehouse_t2:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          }
+        ]
+      },
+      {
+        "name": "airflow",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "airflow:dag:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.compose_task:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.rewrite_task:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.delete:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_from_data:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.upload:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.download_to_data:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_from_file:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.copy_task:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.upload:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.download:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_from_data:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.download_to_data:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.download_to_file:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.rewrite_task:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_from_file:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.copy:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.copy:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.copy_task:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_for_deletion:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:dag:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.compose_task:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.download_to_file:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:dag.task_0:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.upload_for_deletion:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:gcs_hook.delete:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:dag.task_0:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "airflow:BQ.download:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -14282,16 +14282,8 @@
     "scenarios": [
       {
         "name": "hive_insert",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
-          {
-            "name": "default:hive_insert_test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
           {
             "name": "default:hive_insert_test:START",
             "status": "SUCCESS",
@@ -14301,13 +14293,91 @@
             "tags": {}
           },
           {
+            "name": "default:hive_insert_test.local_table_scan:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.local_table_scan:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "run_event_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
@@ -14316,12 +14386,10 @@
           },
           {
             "name": "parent_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "parent"
@@ -14330,12 +14398,10 @@
           },
           {
             "name": "spark_properties_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "spark_properties"
@@ -14344,12 +14410,10 @@
           },
           {
             "name": "processing_engine_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "processing_engine"
@@ -14358,12 +14422,10 @@
           },
           {
             "name": "gcp_dataproc_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_dataproc"
@@ -14372,12 +14434,10 @@
           },
           {
             "name": "jobType_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "jobType"
@@ -14386,12 +14446,10 @@
           },
           {
             "name": "gcp_lineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_lineage"
@@ -14400,12 +14458,10 @@
           },
           {
             "name": "dataSource_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataSource"
@@ -14414,12 +14470,10 @@
           },
           {
             "name": "schema_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "schema"
@@ -14433,12 +14487,10 @@
           },
           {
             "name": "columnLineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "columnLineage"
@@ -15941,8 +15993,40 @@
     "scenarios": [
       {
         "name": "hive_insert",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
+          {
+            "name": "default:hive_insert_test.collect_limit:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_drop_table_command:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_drop_table_command:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
           {
             "name": "default:hive_insert_test:START",
             "status": "SUCCESS",
@@ -15952,13 +16036,59 @@
             "tags": {}
           },
           {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "run_event_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
@@ -15967,12 +16097,10 @@
           },
           {
             "name": "parent_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "parent"
@@ -15981,12 +16109,10 @@
           },
           {
             "name": "spark_properties_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "spark_properties"
@@ -15995,12 +16121,10 @@
           },
           {
             "name": "processing_engine_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "processing_engine"
@@ -16009,12 +16133,10 @@
           },
           {
             "name": "gcp_dataproc_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_dataproc"
@@ -16023,12 +16145,10 @@
           },
           {
             "name": "jobType_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "jobType"
@@ -16037,12 +16157,10 @@
           },
           {
             "name": "gcp_lineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_lineage"
@@ -16051,12 +16169,10 @@
           },
           {
             "name": "dataSource_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataSource"
@@ -16065,12 +16181,10 @@
           },
           {
             "name": "schema_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "schema"
@@ -16084,12 +16198,10 @@
           },
           {
             "name": "columnLineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "columnLineage"
@@ -41310,34 +41422,10 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -41353,79 +41441,31 @@
             "tags": {}
           },
           {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -41441,7 +41481,55 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
+            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -41450,6 +41538,30 @@
           },
           {
             "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -41715,14 +41827,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -41735,15 +41844,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -41756,15 +41861,11 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -41788,8 +41889,88 @@
     "scenarios": [
       {
         "name": "hive_insert",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_drop_table_command:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_drop_table_command:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
           {
             "name": "default:hive_insert_test:START",
             "status": "SUCCESS",
@@ -41800,12 +41981,10 @@
           },
           {
             "name": "run_event_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
@@ -41814,12 +41993,10 @@
           },
           {
             "name": "parent_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "parent"
@@ -41828,12 +42005,10 @@
           },
           {
             "name": "spark_properties_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "spark_properties"
@@ -41842,12 +42017,10 @@
           },
           {
             "name": "processing_engine_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "processing_engine"
@@ -41856,12 +42029,10 @@
           },
           {
             "name": "gcp_dataproc_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_dataproc"
@@ -41870,12 +42041,10 @@
           },
           {
             "name": "jobType_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "jobType"
@@ -41884,12 +42053,10 @@
           },
           {
             "name": "gcp_lineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_lineage"
@@ -41898,12 +42065,10 @@
           },
           {
             "name": "dataSource_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataSource"
@@ -41912,12 +42077,10 @@
           },
           {
             "name": "schema_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "schema"
@@ -41931,12 +42094,10 @@
           },
           {
             "name": "columnLineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "columnLineage"
@@ -41962,50 +42123,10 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -42021,63 +42142,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -42101,7 +42166,103 @@
             "tags": {}
           },
           {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -42367,14 +42528,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -42387,15 +42545,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -42408,15 +42562,11 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -48357,34 +48507,10 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -48400,79 +48526,31 @@
             "tags": {}
           },
           {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -48488,7 +48566,55 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
+            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -48497,6 +48623,30 @@
           },
           {
             "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -48762,14 +48912,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -48782,15 +48929,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -48803,15 +48946,11 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -51781,7 +51920,7 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
@@ -51808,7 +51947,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -51816,7 +51955,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -51856,7 +51995,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -51904,7 +52043,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -52186,14 +52325,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -52206,15 +52342,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -52227,15 +52359,11 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -52493,8 +52621,72 @@
     "scenarios": [
       {
         "name": "hive_insert",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
+          {
+            "name": "default:hive_insert_test.collect_limit:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_drop_table_command:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t1:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_create_table_command.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:RUNNING",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
           {
             "name": "default:hive_insert_test:START",
             "status": "SUCCESS",
@@ -52504,13 +52696,27 @@
             "tags": {}
           },
           {
+            "name": "default:hive_insert_test.execute_drop_table_command:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "default:hive_insert_test.collect_limit:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "run_event_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'run_event_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
@@ -52519,12 +52725,10 @@
           },
           {
             "name": "parent_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'parent_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "parent"
@@ -52533,12 +52737,10 @@
           },
           {
             "name": "spark_properties_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'spark_properties_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "spark_properties"
@@ -52547,12 +52749,10 @@
           },
           {
             "name": "processing_engine_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'processing_engine_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "processing_engine"
@@ -52561,12 +52761,10 @@
           },
           {
             "name": "gcp_dataproc_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_dataproc_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_dataproc"
@@ -52575,12 +52773,10 @@
           },
           {
             "name": "jobType_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'jobType_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "jobType"
@@ -52589,12 +52785,10 @@
           },
           {
             "name": "gcp_lineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'gcp_lineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "gcp_lineage"
@@ -52603,12 +52797,10 @@
           },
           {
             "name": "dataSource_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'dataSource_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataSource"
@@ -52617,12 +52809,10 @@
           },
           {
             "name": "schema_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'schema_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "schema"
@@ -52636,12 +52826,10 @@
           },
           {
             "name": "columnLineage_test",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'columnLineage_test' event with .eventType: COMPLETE, .job.name: hive_insert_test.execute_insert_into_hive_table.hive_insert_db_t2 and .job.namespace: default not found in result events"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "columnLineage"
@@ -64515,214 +64703,10 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
-        "tests": [
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
-            "status": "FAILURE",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [
-              "validator error while checking dbt_run: _RefResolutionError: Unresolvable JSON pointer: 'definitions/RunFacet'"
-            ],
-            "tags": {}
-          },
-          {
-            "name": "semantics",
-            "status": "SKIPPED",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [
-              "semantic checks skipped because syntax validation failed"
-            ],
-            "tags": {}
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "hive_dataproc",
-    "component_type": "producer",
-    "component_version": "3.1.3",
-    "openlineage_version": "1.38.0",
-    "scenarios": [
-      {
-        "name": "aggregate_job",
         "status": "SUCCESS",
         "tests": [
           {
-            "name": "default:createtable_as_select.default.monthly_transaction_summary:COMPLETE",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -64730,141 +64714,7 @@
             "tags": {}
           },
           {
-            "name": "columnLineage_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "columnLineage"
-              ],
-              "lineage_level": {
-                "hdfs": [
-                  "dataset",
-                  "column",
-                  "transformation"
-                ]
-              }
-            }
-          },
-          {
-            "name": "hive_properties_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "hive_properties"
-              ]
-            }
-          },
-          {
-            "name": "hive_query_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "hive_query"
-              ]
-            }
-          },
-          {
-            "name": "hive_session_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "hive_session"
-              ]
-            }
-          },
-          {
-            "name": "processing_engine_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "processing_engine"
-              ]
-            }
-          },
-          {
-            "name": "run_event_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "run_event"
-              ]
-            }
-          },
-          {
-            "name": "schema_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "schema"
-              ],
-              "lineage_level": {
-                "hdfs": [
-                  "dataset"
-                ]
-              }
-            }
-          },
-          {
-            "name": "sql_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "sql"
-              ]
-            }
-          },
-          {
-            "name": "symlinks_test",
-            "status": "SUCCESS",
-            "validation_type": "semantics",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {
-              "facets": [
-                "symlinks"
-              ]
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "dbt",
-    "component_type": "producer",
-    "component_version": "1.8.0",
-    "openlineage_version": "1.39.0",
-    "scenarios": [
-      {
-        "name": "csv_to_postgres",
-        "status": "FAILURE",
-        "tests": [
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -64872,7 +64722,39 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -64888,7 +64770,15 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -64912,63 +64802,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
             "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -64984,15 +64818,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -65001,6 +64827,22 @@
           },
           {
             "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -65266,14 +65108,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -65286,15 +65125,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -65307,15 +65142,620 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataQualityAssertions"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "hive_dataproc",
+    "component_type": "producer",
+    "component_version": "3.1.3",
+    "openlineage_version": "1.38.0",
+    "scenarios": [
+      {
+        "name": "aggregate_job",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "default:createtable_as_select.default.monthly_transaction_summary:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "columnLineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset",
+                  "column",
+                  "transformation"
+                ]
+              }
+            }
+          },
+          {
+            "name": "hive_properties_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_properties"
+              ]
+            }
+          },
+          {
+            "name": "hive_query_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_query"
+              ]
+            }
+          },
+          {
+            "name": "hive_session_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "hive_session"
+              ]
+            }
+          },
+          {
+            "name": "processing_engine_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "processing_engine"
+              ]
+            }
+          },
+          {
+            "name": "run_event_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "run_event"
+              ]
+            }
+          },
+          {
+            "name": "schema_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "hdfs": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "sql_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ]
+            }
+          },
+          {
+            "name": "symlinks_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "symlinks"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "dbt",
+    "component_type": "producer",
+    "component_version": "1.8.0",
+    "openlineage_version": "1.39.0",
+    "scenarios": [
+      {
+        "name": "csv_to_postgres",
+        "status": "SUCCESS",
+        "tests": [
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "customers_datasource_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataSource"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "customers_schema_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "customers_column_lineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset",
+                  "column"
+                ]
+              }
+            }
+          },
+          {
+            "name": "customers_sql_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "orders_datasource_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataSource"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "orders_schema_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "orders_column_lineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset",
+                  "column"
+                ]
+              }
+            }
+          },
+          {
+            "name": "orders_sql_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "analytics_datasource_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataSource"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "analytics_schema_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "schema"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "analytics_column_lineage_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "columnLineage"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset",
+                  "column"
+                ]
+              }
+            }
+          },
+          {
+            "name": "analytics_sql_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "sql"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "dbt_node_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dbt_node"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "dbt_run_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dbt_run"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "dbt_version_facet_test",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dbt_version"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataQualityAssertions"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {
+              "facets": [
+                "dataQualityAssertions"
+              ],
+              "lineage_level": {
+                "postgres": [
+                  "dataset"
+                ]
+              }
+            }
+          },
+          {
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
+            "validation_type": "semantics",
+            "entity_type": "openlineage",
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -66631,50 +67071,10 @@
     "scenarios": [
       {
         "name": "csv_to_postgres",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -66690,63 +67090,7 @@
             "tags": {}
           },
           {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
-            "status": "SUCCESS",
-            "validation_type": "syntax",
-            "entity_type": "openlineage",
-            "details": [],
-            "tags": {}
-          },
-          {
-            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -66770,7 +67114,103 @@
             "tags": {}
           },
           {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt-run-openlineage_compatibility_test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_orders.test:START",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
             "name": "dbt:dbt_test.main.source.openlineage_compatibility_test.raw_data.raw_customers.test:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.customer_analytics:COMPLETE",
+            "status": "SUCCESS",
+            "validation_type": "syntax",
+            "entity_type": "openlineage",
+            "details": [],
+            "tags": {}
+          },
+          {
+            "name": "dbt:dbt_test.main.openlineage_compatibility_test.stg_customers.test:START",
             "status": "SUCCESS",
             "validation_type": "syntax",
             "entity_type": "openlineage",
@@ -67036,14 +67476,11 @@
             }
           },
           {
-            "name": "customers_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "customers_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'customers_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -67056,15 +67493,11 @@
             }
           },
           {
-            "name": "orders_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "orders_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'orders_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
@@ -67077,15 +67510,11 @@
             }
           },
           {
-            "name": "analytics_data_quality_assertions_test",
-            "status": "FAILURE",
+            "name": "analytics_data_quality_assertions_test_1.38.0",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "openlineage",
-            "details": [
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[0], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[1], no matching elements",
-              "'analytics_data_quality_assertions_test' In .inputs.[0].facets.dataQualityAssertions.assertions.[2], no matching elements"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "dataQualityAssertions"
