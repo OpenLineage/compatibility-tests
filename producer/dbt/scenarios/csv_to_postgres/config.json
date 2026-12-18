@@ -7,6 +7,16 @@
     "min": "1.0.0",
     "max": "5.0.0"
   },
+  "unchecked_facets": {
+    "dbt_run": [
+      "1.40.0",
+      "1.40.1",
+      "1.41.0",
+      "1.42.0",
+      "1.42.1",
+      "1.43.0"
+    ]
+  },
   "tests": [
     {
       "name": "customers_datasource_facet_test",
@@ -270,7 +280,25 @@
       "name": "customers_data_quality_assertions_test",
       "path": "events/customers/data_quality_event.json",
       "openlineage_versions": {
-        "min": "1.38.0"
+        "min": "1.53.0"
+      },
+      "tags": {
+        "facets": [
+          "dataQualityAssertions"
+        ],
+        "lineage_level": {
+          "postgres": [
+            "dataset"
+          ]
+        }
+      }
+    },
+    {
+      "name": "customers_data_quality_assertions_test_1.38.0",
+      "path": "events/customers/data_quality_event_1.38.0.json",
+      "openlineage_versions": {
+        "min": "1.38.0",
+        "max": "1.52.0"
       },
       "tags": {
         "facets": [
@@ -287,7 +315,25 @@
       "name": "orders_data_quality_assertions_test",
       "path": "events/orders/data_quality_event.json",
       "openlineage_versions": {
-        "min": "1.38.0"
+        "min": "1.53.0"
+      },
+      "tags": {
+        "facets": [
+          "dataQualityAssertions"
+        ],
+        "lineage_level": {
+          "postgres": [
+            "dataset"
+          ]
+        }
+      }
+    },
+    {
+      "name": "orders_data_quality_assertions_test_1.38.0",
+      "path": "events/orders/data_quality_event_1.38.0.json",
+      "openlineage_versions": {
+        "min": "1.38.0",
+        "max": "1.52.0"
       },
       "tags": {
         "facets": [
@@ -304,7 +350,25 @@
       "name": "analytics_data_quality_assertions_test",
       "path": "events/analytics/data_quality_event.json",
       "openlineage_versions": {
-        "min": "1.38.0"
+        "min": "1.53.0"
+      },
+      "tags": {
+        "facets": [
+          "dataQualityAssertions"
+        ],
+        "lineage_level": {
+          "postgres": [
+            "dataset"
+          ]
+        }
+      }
+    },
+    {
+      "name": "analytics_data_quality_assertions_test_1.38.0",
+      "path": "events/analytics/data_quality_event_1.38.0.json",
+      "openlineage_versions": {
+        "min": "1.38.0",
+        "max": "1.52.0"
       },
       "tags": {
         "facets": [
