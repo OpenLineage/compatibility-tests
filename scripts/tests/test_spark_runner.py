@@ -103,26 +103,20 @@ def test_create_cluster_for_3_5_1(stubs):
     assert gcloud[-1] == ["gcloud", "storage", "rm", "-r", scripts]  # removed once the cluster is created
 
 
-def test_create_cluster_for_3_1_3_stages_the_connector(stubs):
+def test_create_cluster_stages_the_connector_missing_from_gcs(stubs):
     run, recorded = stubs
-    result = run("create_cluster.sh", "--spark-release", "3.1.3", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
+    result = run("create_cluster.sh", "--spark-release", "3.5.1", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
                  "--bucket", "mine")
     assert result.returncode == 0, result.stderr
 
     [curl] = recorded("curl")
-    assert curl[-1] == ("https://repo1.maven.org/maven2/com/google/cloud/spark/spark-3.1-bigquery/0.42.0/"
-                        "spark-3.1-bigquery-0.42.0.jar")
+    assert curl[-1] == ("https://repo1.maven.org/maven2/com/google/cloud/spark/spark-3.5-bigquery/0.42.0/"
+                        "spark-3.5-bigquery-0.42.0.jar")
     [create] = recorded("python")
-    assert option(create, "--dataproc-image-version") == "2.0-ubuntu18"
     jars = metadata(create)["JARS"].split(";")
-    assert jars[0] == "gs://mine/jars/spark-3.1-bigquery-0.42.0.jar"
-    assert metadata(create)["SPARK_BQ_CONNECTOR_URL"] == "gs://mine/jars/spark-3.1-bigquery-0.42.0.jar"
-    assert not any("iceberg" in j or "delta" in j for j in jars)
+    assert jars[0] == "gs://mine/jars/spark-3.5-bigquery-0.42.0.jar"
+    assert metadata(create)["SPARK_BQ_CONNECTOR_URL"] == "gs://mine/jars/spark-3.5-bigquery-0.42.0.jar"
     assert metadata(create)["MASTER_JARS"].startswith("/opt/openlineage/1.32.0=gs://mine/jars/")
-    # Java 8: the Hive client loader must not load its own OpenLineage and BigQuery connector classes
-    assert option(create, "--cluster-properties") == (
-        "^#^spark:spark.sql.hive.metastore.sharedPrefixes="
-        "com.mysql.jdbc,org.postgresql,com.microsoft.sqlserver,oracle.jdbc,io.openlineage,com.google.cloud.spark.bigquery")
 
 
 def test_create_cluster_sets_no_properties_for_releases_without_them(stubs):

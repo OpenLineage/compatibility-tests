@@ -67,7 +67,7 @@ def test_create_cluster_uses_cluster_json_and_a_per_cluster_init_action(stubs):
     [create] = [c for c in recorded() if c[0] == "python"]
     assert create[2] == "create-cluster"
     assert option(create, "--cluster-name") == "c1"
-    assert option(create, "--dataproc-image-version") == "2.1-debian11"
+    assert option(create, "--dataproc-image-version") == "2.3-debian12"
     assert option(create, "--metadata") == f"JARS=gs://b/hive.jar;{SNAPSHOT_TRANSPORT}"
     assert option(create, "--initialization-actions") == "gs://open-lineage-e2e/scripts/c1/install_jars.sh"
     assert option(create, "--cluster-properties").split(",") == [
