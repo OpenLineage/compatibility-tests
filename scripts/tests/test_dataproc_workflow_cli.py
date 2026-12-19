@@ -79,7 +79,8 @@ def test_create_cluster_sends_the_optional_components(monkeypatch):
             raise module.NotFound("no cluster")
 
         async def create_cluster(self, request):
-            sent.update(request)
+            # the real request type: an unknown component fails here, as in client library 5.11.0 with ICEBERG
+            sent["request"] = module.dataproc_v1.CreateClusterRequest(request)
             return Operation()
 
     monkeypatch.setattr(module, "ClusterControllerAsyncClient", Client)
@@ -88,6 +89,6 @@ def test_create_cluster_sends_the_optional_components(monkeypatch):
                                       "--cluster-name", "c", "--dataproc-image-version", "3.0-debian13",
                                       "--optional-components", "DELTA,ICEBERG"])
     module.main()
-    software = sent["cluster"]["config"]["software_config"]
-    assert software["image_version"] == "3.0-debian13"
-    assert software["optional_components"] == ["DELTA", "ICEBERG"]
+    software = sent["request"].cluster.config.software_config
+    assert software.image_version == "3.0-debian13"
+    assert [c.name for c in software.optional_components] == ["DELTA", "ICEBERG"]
