@@ -50,6 +50,15 @@ def test_spark_reruns_only_the_tested_dataproc_versions():
         "spark_dataproc": {("2.3", "1.40.0"): "failing: hive_insert"}}
 
 
+def test_openlineage_versions_below_the_matrix_are_not_rerun():
+    report = [entry("2.3", "1.40.0", scenario("hive_insert", "FAILURE")),
+              entry("2.3", "1.45.0", scenario("hive_insert", "FAILURE"))]
+    versions = {"spark_dataproc": {"component_version": ["2.3"], "component_version_source": "dataproc",
+                                   "openlineage_versions": ["1.45.0"]}}
+    assert run(report, configs={"hive_insert": {}}, versions=versions) == {
+        "spark_dataproc": {("2.3", "1.45.0"): "failing: hive_insert"}}
+
+
 def test_failing_pair_is_rerun():
     report = [entry("3.5.1", "1.40.0", scenario("spanner", "FAILURE"), scenario("hive_insert"))]
     assert run(report) == {"spark_dataproc": {("3.5.1", "1.40.0"): "failing: spanner"}}
