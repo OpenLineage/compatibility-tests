@@ -6,7 +6,7 @@ import pytest
 
 import dataproc_versions
 from dataproc_docs import VERSION_LIST
-from dataproc_versions import detect, issue_checks
+from dataproc_versions import family, issue_checks, labelled_release
 from issue_common import Issue, render_body
 
 DOCS = Path(__file__).parent / "data" / "dataproc_docs"
@@ -27,6 +27,14 @@ def pages(**changes):
         html = path.read_text()
         return html.replace(*change) if change else html
     return get
+
+
+def no_labels_asked(image_family):
+    pytest.fail(f"asked the GCP image list for {image_family} while the docs are readable")
+
+
+def detect(state, today, get, labelled=no_labels_asked):
+    return dataproc_versions.detect(state, today, get, labelled)
 
 
 def state(**versions):
@@ -80,19 +88,66 @@ def test_components_changed_is_not_closed_by_later_runs():
 
 
 def test_an_unreadable_release_page_keeps_the_known_release():
-    old = {**known_23("2.3.38"), "release_date": "2026-11-02"}
-    new, checks = detect(state(**{"2.3": old}), TODAY, pages(image_release_2_3=("2.3.", "9.9.")))
+    old = {**known_23("2.3.38"), "release_date": "2026-11-02", "image_version": "2.3-debian12"}
+    new, checks = detect(state(**{"2.3": old}), TODAY, pages(image_release_2_3=("2.3.", "9.9.")),
+                         labelled=lambda f: "2.3.37")  # the labels lag behind the docs
     assert new["versions"]["2.3"]["release"] == "2.3.38"
     assert new["versions"]["2.3"]["supported_until"] == "2027-06-09"  # dates still come from the list
     assert "no component table with a 2.3.x-debian column" in alarms(checks)["dataproc:docs-unreadable:2.3"].text
 
 
+def test_an_unreadable_release_page_takes_a_newer_release_from_the_image_labels():
+    old = {**known_23("2.3.38", java="8"), "release_date": "2026-11-02", "image_version": "2.3-debian12"}
+    asked = []
+    new, checks = detect(state(**{"2.3": old}), TODAY, pages(image_release_2_3=OSError("503")),
+                         labelled=lambda f: asked.append(f) or "2.3.40")
+    assert asked == ["dataproc-2-3-deb12"]
+    assert (new["versions"]["2.3"]["release"], new["versions"]["2.3"]["release_date"]) == ("2.3.40", None)
+    assert new["versions"]["2.3"]["components"] == old["components"]  # last known
+    assert "dataproc:components-changed:2.3" not in alarms(checks)
+    assert "`goog-dataproc-version` labels" in alarms(checks)["dataproc:docs-unreadable:2.3"].text
+
+
 def test_an_unreadable_version_list_keeps_the_state():
-    old = state(**{"2.3": known_23()})
-    new, checks = detect(old, TODAY, pages(image_version_lists=OSError("timed out")))
+    old = state(**{"2.3": {**known_23(), "image_version": "2.3-debian12"}})
+    new, checks = detect(old, TODAY, pages(image_version_lists=OSError("timed out")), labelled=lambda f: None)
     assert new == old
     assert [c.key for c in checks] == ["dataproc:docs-unreadable:list"]
     assert "timed out" in checks[0].text
+
+
+def test_an_unreadable_version_list_takes_newer_releases_from_the_image_labels():
+    old = state(**{"2.3": {**known_23(), "image_version": "2.3-debian12"},
+                   "3.0": {**known_23("3.0.7"), "image_version": "3.0-debian13"}})
+    labels = {"dataproc-2-3-deb12": "2.3.40", "dataproc-3-0-deb13": "3.0.5"}
+    new, checks = detect(old, TODAY, pages(image_version_lists=OSError("timed out")), labelled=labels.get)
+    assert {v: info["release"] for v, info in new["versions"].items()} == {"2.3": "2.3.40", "3.0": "3.0.7"}
+    assert "New Dataproc versions are not detected." in checks[0].text
+
+
+def test_image_families_of_image_versions():
+    assert family("2.3-debian12") == "dataproc-2-3-deb12"
+    assert family("3.0-debian13") == "dataproc-3-0-deb13"
+
+
+def test_labelled_release_is_the_newest_label(monkeypatch):
+    images = [{"labels": {"goog-dataproc-version": "2-3-9-debian12"}}, {"labels": {}},
+              {"labels": {"goog-dataproc-version": "2-3-39-debian12"}}, {"labels": {"public-image": "true"}}]
+    calls = []
+
+    def run(args, **kwargs):
+        calls.append(args)
+        return type("Result", (), {"returncode": 0, "stdout": json.dumps(images), "stderr": ""})
+
+    monkeypatch.setattr(dataproc_versions.subprocess, "run", run)
+    assert labelled_release("dataproc-2-3-deb12") == "2.3.39"
+    assert "--filter=family=dataproc-2-3-deb12" in calls[0]
+
+
+def test_labelled_release_is_none_when_gcloud_fails(monkeypatch):
+    monkeypatch.setattr(dataproc_versions.subprocess, "run",
+                        lambda args, **kw: type("Result", (), {"returncode": 1, "stdout": "", "stderr": "denied"}))
+    assert labelled_release("dataproc-2-3-deb12") is None
 
 
 def test_readable_pages_close_their_issues():
@@ -138,6 +193,7 @@ def test_issues_of_versions_no_longer_kept_are_closed():
 
 def test_main_detects_and_plans_the_issues(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(dataproc_versions, "fetch", pages())
+    monkeypatch.setattr(dataproc_versions, "labelled_release", no_labels_asked)  # 4.0 is new: nothing to fall back to
     seed = tmp_path / "state.json"
     seed.write_text(json.dumps(state(**{"2.3": known_23("2.3.38", java="8")})))
     out, checks = tmp_path / "updated.json", tmp_path / "checks.json"

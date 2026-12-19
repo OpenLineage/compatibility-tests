@@ -5,6 +5,8 @@
           release, release_date, components}}}. Only Debian versions from min_version up are kept. The current release
           is the newest column of the version's release page: it's what a cluster created with the image version gets
           (the images' goog-dataproc-version labels lag behind). Also writes the problems found as checks (JSON).
+          A version whose docs can't be read keeps its last known dates and components; its release is then the
+          newest labelled image of its family in the GCP image list, when that's newer than the known one.
   issues  keeps one `dataproc-check` issue per problem in sync with the checks (--dry-run prints the plan).
 
 Problems (each an issue, key dataproc:<check>:<version or "list">):
@@ -16,6 +18,8 @@ Problems (each an issue, key dataproc:<check>:<version or "list">):
 """
 import argparse
 import json
+import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -46,6 +50,35 @@ def fetch(url, attempts=3):
             time.sleep(5 * (attempt + 1))
 
 
+def family(image_version):
+    """'2.3-debian12' -> 'dataproc-2-3-deb12', the image family in the cloud-dataproc project."""
+    version, os_name = image_version.split("-", 1)
+    return f"dataproc-{version.replace('.', '-')}-{os_name.replace('debian', 'deb')}"
+
+
+def labelled_release(image_family):
+    """The newest release with an image labelled goog-dataproc-version (e.g. 2-3-39-debian12 -> 2.3.39), or None."""
+    result = subprocess.run(["gcloud", "compute", "images", "list", "--project", "cloud-dataproc",
+                             "--no-standard-images", "--show-deprecated", f"--filter=family={image_family}",
+                             "--format=json"], capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"::warning::listing the {image_family} images failed: {result.stderr.strip()}", file=sys.stderr)
+        return None
+    releases = [m.group(1).replace("-", ".") for image in json.loads(result.stdout)
+                if (m := re.fullmatch(r"(\d+-\d+-\d+)-.+", image.get("labels", {}).get("goog-dataproc-version", "")))]
+    return max(releases, key=version_to_number, default=None)
+
+
+def last_known(old, labelled):
+    """The release part of the state when the docs can't be read: the known components, the release from the image
+    labels if newer."""
+    known = {k: old[k] for k in ("release", "release_date", "components") if k in old}
+    label = labelled(family(old["image_version"]))
+    if label and version_to_number(label) > version_to_number(old["release"]):
+        return {**known, "release": label, "release_date": None}
+    return known
+
+
 def days_until(day, today):
     return (date.fromisoformat(day) - today).days
 
@@ -66,8 +99,10 @@ def unreadable(what, url, error):
     return check(f"docs-unreadable:{what}", True, f"Dataproc docs unreadable: {url}",
                  f"The Dataproc version detector (`scripts/dataproc_versions.py`) can't read {url}:\n\n"
                  f"```\n{error}\n```\n\n"
-                 f"Until it can, new Dataproc versions and releases aren't detected and "
-                 f"`{STATE_FILE}` keeps what it had. If the page layout changed, update `scripts/dataproc_docs.py`.",
+                 f"Until it can, `{STATE_FILE}` keeps the last known support dates and components, and new releases "
+                 f"are taken from the images' `goog-dataproc-version` labels, which lag behind the docs by weeks. "
+                 f"{'New Dataproc versions are not detected. ' if what == 'list' else ''}"
+                 f"If the page layout changed, update `scripts/dataproc_docs.py`.",
                  [str(error)])
 
 
@@ -114,14 +149,16 @@ def version_checks(version, info, old, today):
     return checks
 
 
-def detect(state, today, get):
-    """(new state, checks). get(url) -> the page's HTML (fetch)."""
+def detect(state, today, get, labelled):
+    """(new state, checks). get(url) -> the page's HTML (fetch); labelled(image family) -> its newest labelled
+    release or None (labelled_release), only asked when the docs can't be read."""
     min_version = state["min_version"]
     old_versions = state.get("versions", {})
     try:
         listed = parse_version_list(get(VERSION_LIST))
     except (OSError, DocsLayoutError) as error:
-        return state, [unreadable("list", VERSION_LIST, error)]
+        versions = {v: {**old, **last_known(old, labelled)} for v, old in old_versions.items()}
+        return {"min_version": min_version, "versions": versions}, [unreadable("list", VERSION_LIST, error)]
     checks = [readable("list", VERSION_LIST)]
     versions = {}
     for version, info in sorted(listed.items(), key=lambda item: version_to_number(item[0])):
@@ -134,7 +171,7 @@ def detect(state, today, get):
             checks.append(unreadable(version, info["release_page"], error))
             if old is None:
                 continue  # a new version is added once its components are known
-            release = {k: old[k] for k in ("release", "release_date", "components") if k in old}
+            release = last_known(old, labelled)
         else:
             checks.append(readable(version, info["release_page"]))
         versions[version] = {**info, **release}
@@ -210,7 +247,7 @@ def main(argv=None):
 
     if args.command == "detect":
         old = load(args.state)
-        new, checks = detect(old, args.today, fetch)
+        new, checks = detect(old, args.today, fetch, labelled_release)
         write(args.out, new)
         write(args.checks, [check_to_json(c) for c in checks])
         print(changes_summary(old, new, args.today))

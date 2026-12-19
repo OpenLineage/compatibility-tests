@@ -74,7 +74,8 @@ jobs:
         run: ./scripts/get_dataproc_images.sh | tee -a $GITHUB_OUTPUT
 
   # the Dataproc versions from the docs (scripts/dataproc_versions.py): generated-files/dataproc_versions.json, committed
-  # by update-repo-files, and a `dataproc-check` issue per problem (support ending, components changed, docs unreadable)
+  # by update-repo-files, and a `dataproc-check` issue per problem (support ending, components changed, docs unreadable).
+  # When the docs can't be read, releases come from the GCP image list's labels.
   dataproc-versions:
     runs-on: ubuntu-latest
     permissions:
@@ -83,6 +84,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: GCP authorization
+        uses: 'google-github-actions/auth@v2'
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
 
       - name: Detect Dataproc versions and releases
         run: |
