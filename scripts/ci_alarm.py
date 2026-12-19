@@ -65,7 +65,7 @@ class Check:
     resolved_comment: str = ""
 
 
-def plan(checks, issues):
+def plan(checks, issues, label=LABEL):
     owned = owned_issues(issues)
     actions = []
     for check in checks:
@@ -76,7 +76,7 @@ def plan(checks, issues):
             continue
         body = render_body(check.key, check.text, {**check.state, "signature": check.signature})
         if existing is None:
-            actions.append(Action("create", check.key, title=check.title, body=body, labels=[LABEL]))
+            actions.append(Action("create", check.key, title=check.title, body=body, labels=[label]))
             continue
         old = existing.stored_state
         title = check.title if check.title != existing.title else None

@@ -1,0 +1,132 @@
+<html><body>
+<h3 id="debian_images" data-text="Debian images" tabindex="-1">Debian images</h3>
+
+<p>The following <strong>Debian-based</strong> image versions are supported in Managed Service for Apache Spark
+clusters. Note that new clusters will be created to include any sub-minor patches
+that have been made to a version since its release.</p>
+
+<aside class="key-point">When creating a Debian-based cluster, you can
+  omit the image version OS Distribution Code suffix,
+  for example by specifying <code translate="no" dir="ltr">2.3</code> to select the
+  <code translate="no" dir="ltr">2.3-debian12</code> image. The OS suffix <strong>must</strong> be used
+  to select a Rocky Linux or Ubuntu-based image, for example by specifying
+  <code translate="no" dir="ltr">2.3-ubuntu22</code>. See
+<a href="/managed-spark/docs/concepts/versioning/overview#select_versions">Selecting versions</a>
+  for image selection examples.
+</aside>
+
+<table>
+<tr>
+  <th width="120">Version</th>
+  <th width="120">Last updated</th>
+  <th width="120">Released on</th>
+  <th width="120">Supported until</th>
+  <th width="120">Available until</th>
+  <th>Notes</th>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-4.0">4.0-debian13</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_10_2026">2026/12/10</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_19_2026">2026/11/19</a></td>
+  <td>2028/11/30</td>
+  <td>2030/11/30</td>
+  <td>General availability release (Lightning Engine feature is preview).</td>
+</tr>
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-3.0">3.0-debian13</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_10_2026">2026/12/10</a></td>
+  <td><a href="/managed-spark/docs/release-notes#July 15, 2026">2026/07/15</a></td>
+  <td>2028/07/15</td>
+  <td>2030/07/15</td>
+  <td>General availability release.</td>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.3">2.3-debian12</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_23_2026">2026/11/23</a></td>
+  <td><a href="/managed-spark/docs/release-notes#June_09_2025">2025/06/09</a></td>
+  <td>2027/06/09</td>
+  <td>2029/06/09</td>
+  <td>General availability release.</td>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.2">2.2-debian12</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_23_2026">2026/11/23</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_11_2023">2023/12/08</a></td>
+  <td>2027/03/31</td>
+  <td>2027/12/31</td>
+  <td>General availability release. Image version <code translate="no" dir="ltr">2.2</code> becomes the default image version on September, 13, 2024.</td>
+</tr>
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.1">2.1-debian11</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_02_2026">2026/11/02</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_12_2022">2022/12/12</a></td>
+  <td>2026/03/31</td>
+  <td>2026/12/31</td>
+  <td>General availability release.</td>
+</tr>
+
+</table>
+<h3 id="ubuntu_images" data-text="Ubuntu images" tabindex="-1">Ubuntu images</h3>
+
+<p>The following <strong>Ubuntu LTS-based</strong> image versions are supported in
+Managed Service for Apache Spark clusters. Note that new clusters will be created to
+include any sub-minor patches that have been made to a version since its release.</p>
+
+<table>
+<tr>
+  <th width="120">Version</th>
+  <th width="120">Last updated</th>
+  <th width="120">Released on</th>
+  <th width="120">Supported until</th>
+  <th width="120">Available until</th>
+  <th>Notes</th>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-4.0">4.0-ubuntu24</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_10_2026">2026/12/10</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_19_2026">2026/11/19</a></td>
+  <td>2028/11/30</td>
+  <td>2030/11/30</td>
+  <td>General availability release (Lightning Engine feature is preview)</td>
+</tr>
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-3.0">3.0-ubuntu24</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_10_2026">2026/12/10</a></td>
+  <td><a href="/managed-spark/docs/release-notes#July 15, 2026">2026/07/15</a></td>
+  <td>2028/07/15</td>
+  <td>2030/07/15</td>
+  <td>General availability release.</td>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.3">2.3-ubuntu22</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_23_2026">2026/11/23</a></td>
+  <td><a href="/managed-spark/docs/release-notes#June_09_2025">2025/06/09</a></td>
+  <td>2027/06/09</td>
+  <td>2029/06/09</td>
+  <td>General availability release.</td>
+</tr>
+
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.2">2.2-ubuntu22</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_23_2026">2026/11/23</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_11_2023">2023/12/08</a></td>
+  <td>2027/03/31</td>
+  <td>2027/12/31</td>
+  <td>General availability release.</td>
+</tr>
+<tr>
+  <td><a href="/managed-spark/docs/concepts/versioning/image-release-2.1">2.1-ubuntu20</a></td>
+  <td><a href="/managed-spark/docs/release-notes#November_02_2026">2026/11/02</a></td>
+  <td><a href="/managed-spark/docs/release-notes#December_12_2022">2022/12/12</a></td>
+  <td>2026/03/31</td>
+  <td>2026/12/31</td>
+  <td>General availability release.</td>
+</tr>
+
+</table>
+</body></html>
