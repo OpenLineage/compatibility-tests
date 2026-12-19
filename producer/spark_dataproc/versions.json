@@ -3,7 +3,5 @@
     "1.30.0",
     "1.32.0"
   ],
-  "component_version": [
-    "3.5.1"
-  ]
+  "component_version_source": "dataproc"
 }

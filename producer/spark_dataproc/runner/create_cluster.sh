@@ -1,8 +1,10 @@
 #!/bin/bash
 
-# Creates the Dataproc cluster the Spark scenarios run on, for one Spark release: the image, connectors and other jars
-# from runner/cluster.json, installed by dev/dataproc/install_jars.sh, plus the OpenLineage spark jar of every given
-# version in /opt/openlineage/<version>/ on the master (a job picks one with spark.driver.extraClassPath).
+# Creates the Dataproc cluster the Spark scenarios run on, for one Dataproc version: its image version and Spark version
+# from generated-files/dataproc_versions.json; connectors and other jars from runner/cluster.json, installed by
+# dev/dataproc/install_jars.sh, plus the OpenLineage spark jar of every given version in /opt/openlineage/<version>/ on
+# the master (a job picks one with spark.driver.extraClassPath). A Dataproc version without an entry in cluster.json's
+# "dataproc_versions" gets the common jars only.
 # Used by CI (producer_spark_dataproc.yml) and by run_spark_dataproc_tests.sh.
 
 set -euo pipefail
@@ -10,17 +12,19 @@ set -euo pipefail
 SPARK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "$SPARK_DIR/../.." && pwd)"
 CLUSTER_JSON="$SPARK_DIR/runner/cluster.json"
+DATAPROC_VERSIONS="$REPO_ROOT/generated-files/dataproc_versions.json"
 OPENLINEAGE_DIR=/opt/openlineage
 # shellcheck source=dev/defaults.env
 source "$REPO_ROOT/dev/defaults.env"
 
 usage() {
   cat >&2 <<USAGE
-Usage: $0 --spark-release V --cluster-name NAME --openlineage-jars 'v:spark jar:gcs jar;...' [options]
+Usage: $0 --dataproc-version V --cluster-name NAME --openlineage-jars 'v:spark jar:gcs jar;...' [options]
 
-  --spark-release V            Spark release, a key of "releases" in runner/cluster.json (e.g. 3.5.1)
+  --dataproc-version V         Dataproc version, a key of generated-files/dataproc_versions.json (e.g. 2.3)
   --cluster-name NAME          cluster to create
-  --openlineage-jars LIST      as printed by runner/stage_openlineage_jars.sh; the jars are in gs://<bucket>/jars
+  --openlineage-jars LIST      as printed by runner/stage_openlineage_jars.sh for the version's Scala; the jars are in
+                               gs://<bucket>/jars
   --project PROJECT            GCP project (default $GCP_PROJECT)
   --region REGION              region (default $GCP_REGION)
   --bucket BUCKET              bucket with the jars, and where the init actions are uploaded (default $GCS_BUCKET)
@@ -29,10 +33,10 @@ USAGE
   exit "${1:-1}"
 }
 
-spark_release="" cluster_name="" openlineage_jars="" credentials_file=""
+dataproc_version="" cluster_name="" openlineage_jars="" credentials_file=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --spark-release) spark_release="$2"; shift 2 ;;
+    --dataproc-version) dataproc_version="$2"; shift 2 ;;
     --cluster-name) cluster_name="$2"; shift 2 ;;
     --openlineage-jars) openlineage_jars="$2"; shift 2 ;;
     --project) GCP_PROJECT="$2"; shift 2 ;;
@@ -43,16 +47,18 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1" >&2; usage ;;
   esac
 done
-[[ -n "$spark_release" && -n "$cluster_name" && -n "$openlineage_jars" ]] || usage
+[[ -n "$dataproc_version" && -n "$cluster_name" && -n "$openlineage_jars" ]] || usage
 
-release=$(jq -e --arg v "$spark_release" '.releases[$v]' "$CLUSTER_JSON") \
-  || { echo "Spark $spark_release is not in $CLUSTER_JSON" >&2; exit 1; }
-image=$(jq -r '.image' <<< "$release")
+version_info=$(jq -e --arg v "$dataproc_version" '.versions[$v]' "$DATAPROC_VERSIONS") \
+  || { echo "Dataproc $dataproc_version is not in $DATAPROC_VERSIONS" >&2; exit 1; }
+image=$(jq -r '.image_version' <<< "$version_info")
+spark=$(jq -r '.components.spark' <<< "$version_info")
+spark_short="${spark%.*}"
+release=$(jq --arg v "$dataproc_version" '.dataproc_versions[$v] // {}' "$CLUSTER_JSON")
 jars_dir="gs://$GCS_BUCKET/jars"
 
-# the BigQuery connector of the Spark release, staged from Maven Central the first time
-connector_version=$(jq -r '.bigquery_connector_version' "$CLUSTER_JSON")
-spark_short=$(jq -r '.spark_short' <<< "$release")
+# the BigQuery connector for the Spark version, staged from Maven Central the first time
+connector_version=$(jq -r --argjson r "$release" '$r.bigquery_connector_version // .bigquery_connector_version' "$CLUSTER_JSON")
 bq_jar="spark-$spark_short-bigquery-$connector_version.jar"
 if ! gcloud storage ls "$jars_dir/$bq_jar" > /dev/null 2>&1; then
   download_dir=$(mktemp -d)
@@ -62,11 +68,11 @@ if ! gcloud storage ls "$jars_dir/$bq_jar" > /dev/null 2>&1; then
   rm -rf "$download_dir"
 fi
 
-# every node: the connector, the common jars and the release's own jars
+# every node: the connector, the common jars and the Dataproc version's own jars
 jars="$jars_dir/$bq_jar"
 while read -r jar; do
   jars+=";$jar"
-done < <(jq -r --arg v "$spark_release" '.common_jars[], .releases[$v].jars[]' "$CLUSTER_JSON")
+done < <(jq -r --argjson r "$release" '.common_jars[], ($r.jars // [])[]' "$CLUSTER_JSON")
 
 # master only: each OpenLineage version's spark jar in its own directory
 master_jars=""
@@ -91,7 +97,7 @@ for script in "$REPO_ROOT/dev/dataproc/install_jars.sh" "$SPARK_DIR/runner/cloud
   init_actions+="${init_actions:+,}$("$REPO_ROOT/dev/dataproc/gcs_upload.sh" --force "$script" "$scripts_dir")"
 done
 
-# the release's cluster properties ("properties" in cluster.json), '#'-separated as their values may contain commas
+# the Dataproc version's cluster properties ("properties" in cluster.json), '#'-separated as their values may contain commas
 properties=$(jq -r '.properties // {} | to_entries | map("\(.key)=\(.value)") | join("#")' <<< "$release")
 
 args=(--cluster-name "$cluster_name" --image-version "$image" --metadata "$metadata" --init-actions "$init_actions"

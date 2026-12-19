@@ -80,10 +80,12 @@ jobs:
             local latest_ol=$(jq -r '.[] | select(.name == "openlineage") | .latest_version' "$releases_file")
             local latest_comp=$(jq -r --arg name "$component" '.[] | select(.name == $name) | .latest_version' "$releases_file")
           
-            jq -c --arg ol "$latest_ol" --arg comp "$latest_comp" '
+            # Spark's component versions are the tested Dataproc versions (scripts/producer_versions.py)
+            python3 scripts/producer_versions.py "$component" | jq -c --arg ol "$latest_ol" --arg comp "$latest_comp" '
               .openlineage_versions |= (if $ol != "" and index($ol) == null then . + [$ol] else . end) |
-              .component_version |= (if $comp != "" and index($comp) == null then . + [$comp] else . end)
-            ' "$versions_file"
+              .component_version |= (if $comp != "" and index($comp) == null then . + [$comp] else . end) |
+              del(.component_version_source)
+            '
           }
           
           echo "spark_dataproc_matrix=$(get_matrix spark_dataproc)" >> $GITHUB_OUTPUT

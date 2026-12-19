@@ -66,24 +66,25 @@ def metadata(create):
     return dict(item.split("=", 1) for item in option(create, "--metadata").split(","))
 
 
-def test_create_cluster_for_3_5_1(stubs):
+def test_create_cluster_for_2_3(stubs):
+    """Image and Spark version from generated-files/dataproc_versions.json, jars from cluster.json."""
     run, recorded = stubs
-    result = run("create_cluster.sh", "--spark-release", "3.5.1", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
+    result = run("create_cluster.sh", "--dataproc-version", "2.3", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
                  env={"STUB_GCS_HAS": "gs://open-lineage-e2e/jars/spark-3.5-bigquery-0.42.0.jar"})
     assert result.returncode == 0, result.stderr
 
     assert recorded("curl") == []  # the connector is already staged
     [create] = recorded("python")
     assert create[2] == "create-cluster"
-    assert option(create, "--dataproc-image-version") == "2.2-ubuntu22"
+    assert option(create, "--dataproc-image-version") == "2.3-debian12"
     assert option(create, "--master-machine-type") == "n1-standard-4"
     assert metadata(create) == {
         "SPARK_BQ_CONNECTOR_URL": "gs://open-lineage-e2e/jars/spark-3.5-bigquery-0.42.0.jar",
         "JARS": ";".join([
             "gs://open-lineage-e2e/jars/spark-3.5-bigquery-0.42.0.jar",
+            "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar",
             "gs://spark-lib/spanner/spark-3.1-spanner-1.1.0.jar",
             "gs://open-lineage-e2e/jars/spark-bigtable_2.12-0.5.0-SNAPSHOT.jar",
-            "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar",
             "gs://open-lineage-e2e/jars/delta-spark_2.12-3.3.1.jar",
             "gs://open-lineage-e2e/jars/delta-storage-3.3.1.jar",
             "gs://open-lineage-e2e/jars/iceberg-spark-runtime-3.5_2.12-1.10.0.jar",
@@ -103,9 +104,22 @@ def test_create_cluster_for_3_5_1(stubs):
     assert gcloud[-1] == ["gcloud", "storage", "rm", "-r", scripts]  # removed once the cluster is created
 
 
+def test_create_cluster_for_a_version_with_only_a_connector_in_cluster_json(stubs):
+    """3.0 (Spark 4.1): the connector for Spark 4.1 in the version's connector version, no version-specific jars."""
+    run, recorded = stubs
+    result = run("create_cluster.sh", "--dataproc-version", "3.0", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
+                 env={"STUB_GCS_HAS": "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar"})
+    assert result.returncode == 0, result.stderr
+
+    [create] = recorded("python")
+    assert option(create, "--dataproc-image-version") == "3.0-debian13"
+    assert metadata(create)["JARS"] == ("gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar;"
+                                        "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar")
+
+
 def test_create_cluster_stages_the_connector_missing_from_gcs(stubs):
     run, recorded = stubs
-    result = run("create_cluster.sh", "--spark-release", "3.5.1", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
+    result = run("create_cluster.sh", "--dataproc-version", "2.3", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
                  "--bucket", "mine")
     assert result.returncode == 0, result.stderr
 
@@ -119,9 +133,9 @@ def test_create_cluster_stages_the_connector_missing_from_gcs(stubs):
     assert metadata(create)["MASTER_JARS"].startswith("/opt/openlineage/1.32.0=gs://mine/jars/")
 
 
-def test_create_cluster_sets_no_properties_for_releases_without_them(stubs):
+def test_create_cluster_sets_no_properties_for_versions_without_them(stubs):
     run, recorded = stubs
-    result = run("create_cluster.sh", "--spark-release", "3.5.1", "--cluster-name", "c1", "--openlineage-jars", OL_JARS)
+    result = run("create_cluster.sh", "--dataproc-version", "2.3", "--cluster-name", "c1", "--openlineage-jars", OL_JARS)
     assert result.returncode == 0, result.stderr
 
     [create] = recorded("python")
@@ -129,8 +143,8 @@ def test_create_cluster_sets_no_properties_for_releases_without_them(stubs):
 
 
 @pytest.mark.parametrize("args, message", [
-    (["--spark-release", "9.9.9", "--openlineage-jars", OL_JARS], "9.9.9"),
-    (["--spark-release", "3.5.1", "--openlineage-jars", "1.55.0"], "Bad --openlineage-jars entry"),
+    (["--dataproc-version", "9.9", "--openlineage-jars", OL_JARS], "Dataproc 9.9 is not in"),
+    (["--dataproc-version", "2.3", "--openlineage-jars", "1.55.0"], "Bad --openlineage-jars entry"),
 ])
 def test_create_cluster_rejects_bad_input(stubs, args, message):
     run, recorded = stubs
@@ -141,7 +155,7 @@ def test_create_cluster_rejects_bad_input(stubs, args, message):
     assert recorded("python") == []
 
 
-RUN_ARGS = ["--cluster-name", "c1", "--spark-release", "3.5.1", "--ol-release", "1.55.0", "--scenarios", "bigquery;hive",
+RUN_ARGS = ["--cluster-name", "c1", "--dataproc-version", "2.3", "--ol-release", "1.55.0", "--scenarios", "bigquery;hive",
             "--openlineage-jars", OL_JARS, "--run-key", "123-1"]
 
 
@@ -158,12 +172,12 @@ def test_run_scenarios_runs_one_openlineage_version(stubs, tmp_path):
     assert option(job, "--scenarios-dir") == str(REPO_ROOT / "producer/spark_dataproc/scenarios")
     assert option(job, "--openlineage-jars-dir") == "/opt/openlineage/1.55.0"
     assert option(job, "--jars") == "gs://open-lineage-e2e/jars/transports-gcs-1.55.0.jar"
-    assert option(job, "--events-prefix") == "events/123-1/3.5.1/1.55.0"
+    assert option(job, "--events-prefix") == "events/123-1/2.3/1.55.0"
     assert option(job, "--max-concurrency") == "3"
     assert "--output-directory" not in job
     assert option(job, "--spark-properties").split(",") == [
-        "spark.scenario.suffix=351-1550", "spark.driver.POSTGRESQL_USER=u", "spark.driver.POSTGRESQL_PASSWORD=p"]
-    assert ["gcloud", "storage", "cp", "-r", f"{logs}/*", "gs://open-lineage-e2e/logs/123-1/3.5.1/1.55.0/"] in recorded("gcloud")
+        "spark.scenario.suffix=23-1550", "spark.driver.POSTGRESQL_USER=u", "spark.driver.POSTGRESQL_PASSWORD=p"]
+    assert ["gcloud", "storage", "cp", "-r", f"{logs}/*", "gs://open-lineage-e2e/logs/123-1/2.3/1.55.0/"] in recorded("gcloud")
     assert json.loads((logs / "status.json").read_text())[0]["state"] == "DONE"
 
 
@@ -215,6 +229,13 @@ def test_stage_uploads_released_jars_missing_from_gcs(stubs):
     uploads = [c[-1] for c in recorded("gcloud") if c[1:3] == ["storage", "cp"]]
     assert uploads == ["gs://open-lineage-e2e/jars/openlineage-spark_2.12-1.56.0.jar",
                        "gs://open-lineage-e2e/jars/transports-gcs-1.56.0.jar"]
+
+
+def test_stage_takes_the_spark_jar_of_the_scala_version(stubs):
+    run, recorded = stubs
+    result = run("stage_openlineage_jars.sh", "--scala", "2.13", "1.56.0")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "1.56.0:openlineage-spark_2.13-1.56.0.jar:transports-gcs-1.56.0.jar"
 
 
 @pytest.mark.parametrize("missing", ["openlineage-spark_2.12-1.56.0.jar", "transports-gcs-1.56.0.jar"])
