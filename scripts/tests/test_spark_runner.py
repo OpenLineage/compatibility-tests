@@ -104,17 +104,35 @@ def test_create_cluster_for_2_3(stubs):
     assert gcloud[-1] == ["gcloud", "storage", "rm", "-r", scripts]  # removed once the cluster is created
 
 
-def test_create_cluster_for_a_version_with_only_a_connector_in_cluster_json(stubs):
-    """3.0 (Spark 4.1): the connector for Spark 4.1 in the version's connector version, no version-specific jars."""
+def test_create_cluster_for_3_0_uses_dataproc_components_and_maven_jars(stubs):
+    """3.0 (Spark 4.1, Scala 2.13): Delta and Iceberg from Dataproc's optional components, the Iceberg BigQuery catalog
+    staged from Maven Central like the connector."""
     run, recorded = stubs
     result = run("create_cluster.sh", "--dataproc-version", "3.0", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
                  env={"STUB_GCS_HAS": "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar"})
     assert result.returncode == 0, result.stderr
 
+    [curl] = recorded("curl")
+    assert curl[-1] == ("https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-bigquery/1.11.0/"
+                        "iceberg-bigquery-1.11.0.jar")
     [create] = recorded("python")
     assert option(create, "--dataproc-image-version") == "3.0-debian13"
-    assert metadata(create)["JARS"] == ("gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar;"
-                                        "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar")
+    assert option(create, "--optional-components") == "DELTA,ICEBERG"
+    assert metadata(create)["JARS"].split(";") == [
+        "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar",
+        "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar",
+        "gs://spark-lib/spanner/spark-4.1-spanner-1.6.0.jar",
+        "gs://open-lineage-e2e/jars/iceberg-bigquery-1.11.0.jar"]
+
+
+def test_create_cluster_fails_when_a_maven_jar_is_missing(stubs):
+    run, recorded = stubs
+    result = run("create_cluster.sh", "--dataproc-version", "3.0", "--cluster-name", "c1", "--openlineage-jars", OL_JARS,
+                 env={"STUB_GCS_HAS": "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar",
+                      "STUB_MAVEN_MISSING": "iceberg-bigquery"})
+    assert result.returncode != 0
+    assert "org.apache.iceberg:iceberg-bigquery:1.11.0 is not on Maven Central" in result.stderr
+    assert recorded("python") == []
 
 
 def test_create_cluster_stages_the_connector_missing_from_gcs(stubs):
@@ -140,6 +158,7 @@ def test_create_cluster_sets_no_properties_for_versions_without_them(stubs):
 
     [create] = recorded("python")
     assert "--cluster-properties" not in create
+    assert "--optional-components" not in create
 
 
 @pytest.mark.parametrize("args, message", [
