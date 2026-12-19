@@ -1,0 +1,59 @@
+{
+  "min_version": "2.3",
+  "versions": {
+    "2.3": {
+      "image_version": "2.3-debian12",
+      "release_page": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3",
+      "released_on": "2025-06-09",
+      "supported_until": "2027-06-09",
+      "available_until": "2029-06-09",
+      "release": "2.3.39",
+      "release_date": "2026-11-23",
+      "components": {
+        "spark": "3.5.3",
+        "hive": "3.1.3",
+        "scala": "2.12.18",
+        "java": "11",
+        "bigquery_connector": "0.42.3",
+        "iceberg": "1.6.1",
+        "delta": "3.2.1"
+      }
+    },
+    "3.0": {
+      "image_version": "3.0-debian13",
+      "release_page": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0",
+      "released_on": "2026-07-15",
+      "supported_until": "2028-07-15",
+      "available_until": "2030-07-15",
+      "release": "3.0.7",
+      "release_date": "2026-12-10",
+      "components": {
+        "spark": "4.1.2",
+        "hive": "4.2.0",
+        "scala": "2.13.17",
+        "java": "21",
+        "bigquery_connector": "0.46.2",
+        "iceberg": "1.11.0",
+        "delta": "4.2.0"
+      }
+    },
+    "4.0": {
+      "image_version": "4.0-debian13",
+      "release_page": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0",
+      "released_on": "2026-11-19",
+      "supported_until": "2028-11-30",
+      "available_until": "2030-11-30",
+      "release": "4.0.2",
+      "release_date": "2026-12-10",
+      "components": {
+        "spark": "4.2.0",
+        "hive": "4.2.0",
+        "scala": "2.13.17",
+        "java": "25",
+        "bigquery_connector": "0.46.2",
+        "iceberg": "1.12.0",
+        "delta": "4.4.0"
+      }
+    }
+  }
+}

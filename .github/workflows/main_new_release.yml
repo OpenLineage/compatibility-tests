@@ -73,6 +73,38 @@ jobs:
         id: find-images
         run: ./scripts/get_dataproc_images.sh | tee -a $GITHUB_OUTPUT
 
+  # the Dataproc versions from the docs (scripts/dataproc_versions.py): generated-files/dataproc_versions.json, committed
+  # by update-repo-files, and a `dataproc-check` issue per problem (support ending, components changed, docs unreadable)
+  dataproc-versions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Detect Dataproc versions and releases
+        run: |
+          python3 scripts/dataproc_versions.py detect --out generated-files/updated-dataproc-versions.json \
+            --checks dataproc-checks.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: updated-dataproc-versions
+          path: generated-files/updated-dataproc-versions.json
+          retention-days: 1
+
+      - name: Sync the dataproc-check issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ (github.ref != 'refs/heads/main' || github.event.inputs.publish == 'false') && '--dry-run' || '' }}
+        run: |
+          # shellcheck disable=SC2086  # DRY_RUN is empty or one flag
+          python3 scripts/dataproc_versions.py issues --checks dataproc-checks.json \
+            --state generated-files/updated-dataproc-versions.json --repo "${{ github.repository }}" $DRY_RUN \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
   initialize_workflow:
     needs: find-dataproc-images
     runs-on: ubuntu-latest
@@ -264,6 +296,7 @@ jobs:
 
   update-repo-files:
     needs:
+      - dataproc-versions  # its updated-dataproc-versions artifact
       - initialize_workflow
       - collect-and-compare-reports
       - notify-maintainers
@@ -294,6 +327,7 @@ jobs:
   pipeline-alarm:
     needs:
       - find-dataproc-images
+      - dataproc-versions
       - initialize_workflow
       - scenarios
       - dataplex
