@@ -21,10 +21,16 @@
       ]
     },
     "3.0": {
-      "bigquery_connector_version": "0.46.2"
+      "bigquery_connector_version": "0.46.2",
+      "optional_components": ["DELTA", "ICEBERG"],
+      "jars": ["gs://spark-lib/spanner/spark-4.1-spanner-1.6.0.jar"],
+      "maven_jars": ["org.apache.iceberg:iceberg-bigquery:1.11.0"]
     },
     "4.0": {
-      "bigquery_connector_version": "0.46.2"
+      "bigquery_connector_version": "0.46.2",
+      "optional_components": ["DELTA", "ICEBERG"],
+      "jars": ["gs://spark-lib/spanner/spark-4.2-spanner-1.6.0.jar"],
+      "maven_jars": ["org.apache.iceberg:iceberg-bigquery:1.12.0"]
     }
   }
 }

@@ -57,22 +57,34 @@ spark_short="${spark%.*}"
 release=$(jq --arg v "$dataproc_version" '.dataproc_versions[$v] // {}' "$CLUSTER_JSON")
 jars_dir="gs://$GCS_BUCKET/jars"
 
-# the BigQuery connector for the Spark version, staged from Maven Central the first time
-connector_version=$(jq -r --argjson r "$release" '$r.bigquery_connector_version // .bigquery_connector_version' "$CLUSTER_JSON")
-bq_jar="spark-$spark_short-bigquery-$connector_version.jar"
-if ! gcloud storage ls "$jars_dir/$bq_jar" > /dev/null 2>&1; then
-  download_dir=$(mktemp -d)
-  curl -fsSL -o "$download_dir/$bq_jar" \
-    "https://repo1.maven.org/maven2/com/google/cloud/spark/spark-$spark_short-bigquery/$connector_version/$bq_jar"
-  "$REPO_ROOT/dev/dataproc/gcs_upload.sh" "$download_dir/$bq_jar" "$jars_dir" > /dev/null
-  rm -rf "$download_dir"
-fi
+# stage_maven_jar group:artifact:version prints the jar's path in $jars_dir, uploading it from Maven Central the first
+# time
+stage_maven_jar() {
+  local group artifact version jar download_dir
+  IFS=':' read -r group artifact version <<< "$1"
+  jar="$artifact-$version.jar"
+  if ! gcloud storage ls "$jars_dir/$jar" > /dev/null 2>&1; then
+    download_dir=$(mktemp -d)
+    curl -fsSL -o "$download_dir/$jar" "https://repo1.maven.org/maven2/${group//.//}/$artifact/$version/$jar" \
+      || { echo "$1 is not on Maven Central" >&2; return 1; }
+    "$REPO_ROOT/dev/dataproc/gcs_upload.sh" "$download_dir/$jar" "$jars_dir" > /dev/null || return 1
+    rm -rf "$download_dir"
+  fi
+  echo "$jars_dir/$jar"
+}
 
-# every node: the connector, the common jars and the Dataproc version's own jars
-jars="$jars_dir/$bq_jar"
+# the BigQuery connector for the Spark version
+connector_version=$(jq -r --argjson r "$release" '$r.bigquery_connector_version // .bigquery_connector_version' "$CLUSTER_JSON")
+bq_jar=$(stage_maven_jar "com.google.cloud.spark:spark-$spark_short-bigquery:$connector_version")
+
+# every node: the connector, the common jars and the Dataproc version's own jars (gs:// paths, then Maven coordinates)
+jars="$bq_jar"
 while read -r jar; do
   jars+=";$jar"
 done < <(jq -r --argjson r "$release" '.common_jars[], ($r.jars // [])[]' "$CLUSTER_JSON")
+while read -r coordinates; do
+  jars+=";$(stage_maven_jar "$coordinates")"
+done < <(jq -r '.maven_jars // [] | .[]' <<< "$release")
 
 # master only: each OpenLineage version's spark jar in its own directory
 master_jars=""
@@ -85,7 +97,7 @@ done
 
 # SPARK_BQ_CONNECTOR_URL: Dataproc 2.1+ images replace their built-in BigQuery connector with this one; without it the
 # built-in connector stays next to ours ("Multiple sources found for bigquery"). 2.0 images have none, hence also in JARS.
-metadata="SPARK_BQ_CONNECTOR_URL=$jars_dir/$bq_jar"
+metadata="SPARK_BQ_CONNECTOR_URL=$bq_jar"
 metadata+=",JARS=$jars,JARS_TARGET_DIR=/usr/lib/spark/jars,MASTER_JARS=$master_jars"
 metadata+=$(jq -r '.metadata | to_entries | map(",\(.key)=\(.value)") | join("")' "$CLUSTER_JSON")
 
@@ -99,9 +111,11 @@ done
 
 # the Dataproc version's cluster properties ("properties" in cluster.json), '#'-separated as their values may contain commas
 properties=$(jq -r '.properties // {} | to_entries | map("\(.key)=\(.value)") | join("#")' <<< "$release")
+optional_components=$(jq -r '.optional_components // [] | join(",")' <<< "$release")
 
 args=(--cluster-name "$cluster_name" --image-version "$image" --metadata "$metadata" --init-actions "$init_actions"
       --master-machine-type "$(jq -r '.master_machine_type' "$CLUSTER_JSON")" --project "$GCP_PROJECT" --region "$GCP_REGION")
 [[ -n "$properties" ]] && args+=(--properties "^#^$properties")
+[[ -n "$optional_components" ]] && args+=(--optional-components "$optional_components")
 [[ -n "$credentials_file" ]] && args+=(--credentials-file "$credentials_file")
 "$REPO_ROOT/dev/dataproc/create_cluster.sh" "${args[@]}"

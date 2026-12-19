@@ -37,6 +37,8 @@ def test_subcommand_help(command):
     (["create-cluster", "--project-id", "p", "--region", "r", "--dataproc-image-version", "2.2-ubuntu22", "--cluster-name", "c",
       "--credentials-file", "k.json", "--metadata", "A=1,B=2", "--master-machine-type", "n1-standard-4",
       "--initialization-actions", "gs://b/x.sh,gs://b/y.sh"], "create_cluster_command"),
+    (["create-cluster", "--project-id", "p", "--region", "r", "--dataproc-image-version", "3.0-debian13", "--cluster-name", "c",
+      "--optional-components", "DELTA,ICEBERG"], "create_cluster_command"),
     (["run-scenarios", "--project-id", "p", "--region", "r", "--cluster-name", "c", "--gcs-bucket", "b",
       "--scenarios-dir", "producer/spark_dataproc/scenarios", "--scenarios", "bigquery;hive", "--openlineage-jars-dir",
       "/opt/openlineage/1.55.0", "--jars", "gs://b/t.jar", "--events-prefix", "events/x", "--spark-properties", "a=b",
@@ -59,3 +61,33 @@ def test_ci_invocations_parse(argv, handler, monkeypatch):
 ])
 def test_parse_spark_properties(value, expected):
     assert load().parse_spark_properties(value) == expected
+
+
+def test_create_cluster_sends_the_optional_components(monkeypatch):
+    module = load()
+    sent = {}
+
+    class Operation:
+        async def result(self):
+            return None
+
+    class Client:
+        def __init__(self, **_):
+            pass
+
+        async def get_cluster(self, **_):
+            raise module.NotFound("no cluster")
+
+        async def create_cluster(self, request):
+            sent.update(request)
+            return Operation()
+
+    monkeypatch.setattr(module, "ClusterControllerAsyncClient", Client)
+    monkeypatch.setattr(module, "get_gcp_credentials", lambda credentials_file=None: None)
+    monkeypatch.setattr(sys, "argv", ["dataproc_workflow.py", "create-cluster", "--project-id", "p", "--region", "r",
+                                      "--cluster-name", "c", "--dataproc-image-version", "3.0-debian13",
+                                      "--optional-components", "DELTA,ICEBERG"])
+    module.main()
+    software = sent["cluster"]["config"]["software_config"]
+    assert software["image_version"] == "3.0-debian13"
+    assert software["optional_components"] == ["DELTA", "ICEBERG"]

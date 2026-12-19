@@ -6,8 +6,10 @@ on a Dataproc cluster and validating the events it writes to GCS (the `transport
 ```
 producer/spark_dataproc/
 ├── scenarios/<scenario>/              config.json, events/ (expected events), test/test.py, scenario.md
-├── runner/cluster.json                per Dataproc version: BigQuery connector version, extra jars, cluster
-│                                      properties; jars and metadata every cluster gets
+├── runner/cluster.json                per Dataproc version: BigQuery connector version, Dataproc optional
+│                                      components, extra jars (gs:// paths, or Maven coordinates staged in
+│                                      gs://<bucket>/jars on first use), cluster properties; jars and metadata
+│                                      every cluster gets
 ├── runner/stage_openlineage_jars.sh   puts the OpenLineage spark (for a Scala version) and GCS transport jars in
 │                                      gs://<bucket>/jars
 ├── runner/create_cluster.sh           creates a cluster for one Dataproc version and any number of OpenLineage versions
@@ -23,7 +25,8 @@ The component version is the **Dataproc version** (`2.3`, `3.0`, ...), not the S
 version from `min_version` up that's still supported is tested, with its image version, Spark and Scala versions taken
 from there. A new Dataproc version or release runs that version with the last 10 OpenLineage releases; the rerun backlog
 fills in the older ones. A Dataproc version without an entry in `runner/cluster.json` gets only the common jars, so
-scenarios that need other libraries fail on it until they're added.
+scenarios that need other libraries fail on it until they're added. From 3.0 on, Delta and Iceberg come from Dataproc's
+`DELTA` and `ICEBERG` optional components (the versions in the state file), not from our jars.
 
 CI (`.github/workflows/producer_spark_dataproc.yml`) creates one cluster per Dataproc version and runs every OpenLineage
 version on it, one after another. Each version's spark jar is in `/opt/openlineage/<version>/` on the master, and a job
