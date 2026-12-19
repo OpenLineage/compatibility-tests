@@ -3,7 +3,7 @@
     "min": "2.3"
   },
   "openlineage_versions": {
-    "min": "1.0.0",
+    "min": "1.53.0",
     "max": "5.0.0"
   },
   "unchecked_facets": {
