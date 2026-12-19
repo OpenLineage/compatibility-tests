@@ -55,14 +55,18 @@ get_matrix() {
     --arg component "$component" '
     def with_latest($v): if $v != "" and index($v) == null then . + [$v] else . end;
     def with_all($vs): reduce $vs[] as $v (.; with_latest($v));
-    (.openlineage_versions | with_latest($latest_ol)) as $all_ol
+    def vkey: split(".") | map(tonumber);
+    # no OpenLineage version below the lowest of versions.json is tested
+    (.openlineage_versions | map(vkey) | min) as $floor
+    | (.openlineage_versions | with_latest($latest_ol)) as $all_ol
     | (.component_version | with_latest($latest_component)) as $all_components
     | (if $force_all or ($ol_changed and ($changed | length) > 0) then
         {openlineage_versions: $all_ol, component_version: $all_components}
       elif $ol_changed then
         {openlineage_versions: [$latest_ol], component_version: $all_components}
       elif ($changed | length) > 0 then
-        {openlineage_versions: ($changed_ol // $all_ol), component_version: $changed}
+        {openlineage_versions: (($changed_ol // $all_ol) | map(select($floor == null or (vkey >= $floor)))),
+         component_version: $changed}
       else
         null
       end) as $matrix

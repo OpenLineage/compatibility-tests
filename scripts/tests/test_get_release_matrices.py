@@ -79,13 +79,22 @@ def test_spark_runs_the_tested_dataproc_versions(tmp_path):
 def test_a_new_dataproc_release_runs_its_version_with_the_last_10_openlineage_releases(tmp_path):
     report = tmp_path / "report.json"
     report.write_text(json.dumps(
-        [{"name": "spark_dataproc", "component_type": "producer", "openlineage_version": f"1.{v}.0"} for v in range(30, 45)]
+        [{"name": "spark_dataproc", "component_type": "producer", "openlineage_version": f"1.{v}.0"} for v in range(45, 60)]
         + [{"name": "spark_dataproc", "component_type": "producer", "openlineage_version": "main"},
            {"name": "dataplex", "component_type": "consumer", "openlineage_version": "9.8.0"}]))
     out = run(tmp_path, DATAPROC_CHANGED_VERSIONS='["3.0"]', REPORT_FILE=str(report))
     assert out["spark_dataproc_matrix"] == {
-        "openlineage_versions": [f"1.{v}.0" for v in range(36, 45)] + [LATEST_OL], "component_version": ["3.0"]}
+        "openlineage_versions": [f"1.{v}.0" for v in range(51, 60)] + [LATEST_OL], "component_version": ["3.0"]}
     assert out["run_hive_dataproc"] == "false"
+
+
+def test_a_new_dataproc_release_runs_no_openlineage_version_below_the_matrix(tmp_path):
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps(
+        [{"name": "spark_dataproc", "component_type": "producer", "openlineage_version": v}
+         for v in ("1.40.0", "1.44.1", "1.45.0", "1.46.0")]))
+    out = run(tmp_path, DATAPROC_CHANGED_VERSIONS='["2.3"]', REPORT_FILE=str(report))
+    assert out["spark_dataproc_matrix"]["openlineage_versions"] == ["1.45.0", "1.46.0", LATEST_OL]
 
 
 def test_pending_spark_parts_of_versions_no_longer_tested_are_dropped(tmp_path):
