@@ -215,3 +215,21 @@ def test_main_detects_and_plans_the_issues(tmp_path, monkeypatch, capsys):
     assert "### create new issue (dataproc:components-changed:2.3)" in planned
     assert "### create new issue (dataproc:docs-unreadable:4.0)" in planned
     assert planned.count("### ") == 2
+
+
+def test_changed_versions_are_new_ones_and_new_releases_of_tested_ones():
+    old = state(**{"2.3": {**known_23("2.3.38"), "supported_until": "2027-06-09"},
+                   "3.0": {**known_23("3.0.7"), "supported_until": "2028-07-15"}})
+    new = state(**{"2.3": {**known_23("2.3.39"), "supported_until": "2027-06-09"},
+                   "3.0": {**known_23("3.0.7"), "supported_until": "2028-07-15"},
+                   "4.0": {**known_23("4.0.2"), "supported_until": "2028-11-30"},
+                   "2.4": {**known_23("2.4.1"), "supported_until": "2026-01-01"}})  # not supported: not tested
+    assert dataproc_versions.changed(old, new, TODAY) == ["2.3", "4.0"]
+    assert dataproc_versions.changed(new, new, TODAY) == []
+
+
+def test_changed_without_a_detected_state_is_empty(tmp_path, capsys):
+    old = tmp_path / "state.json"
+    old.write_text(json.dumps(state(**{"2.3": {**known_23(), "supported_until": "2027-06-09"}})))
+    dataproc_versions.main(["changed", "--old", str(old), "--new", str(tmp_path / "missing.json"), "--today", "2026-12-19"])
+    assert capsys.readouterr().out.strip() == "[]"

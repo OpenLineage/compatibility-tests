@@ -1,6 +1,6 @@
 """Downloads the OpenLineage jars a Dataproc producer installs on its cluster, and prints their paths, one per line.
 
-  spark   openlineage-spark_2.12 and transports-gcs
+  spark   openlineage-spark_<--scala, default 2.12> and transports-gcs
   hive    openlineage-hive (the GCS transport is a fixed snapshot, see producer/hive_dataproc/runner/create_cluster.sh)
 
 --version takes the release from Maven Central. --snapshot takes the newest snapshot that OpenLineage's main build
@@ -20,7 +20,7 @@ from pathlib import Path
 RELEASES = "https://repo1.maven.org/maven2/io/openlineage"
 SNAPSHOTS = "https://central.sonatype.com/repository/maven-snapshots/io/openlineage"
 JARS = {
-    "spark": ["openlineage-spark_2.12", "transports-gcs"],
+    "spark": ["openlineage-spark_{scala}", "transports-gcs"],
     "hive": ["openlineage-hive"],
 }
 SNAPSHOT_VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)-SNAPSHOT$")
@@ -68,10 +68,10 @@ def latest_snapshot(artifact, get=fetch):
     raise RuntimeError(f"no jar in {SNAPSHOTS}/{artifact}/{version}/maven-metadata.xml")
 
 
-def jar_urls(producer, version=None, snapshot=False, get=fetch):
+def jar_urls(producer, version=None, snapshot=False, get=fetch, scala="2.12"):
     """[(url, local file name)] of the producer's jars."""
     urls = []
-    for artifact in JARS[producer]:
+    for artifact in (a.format(scala=scala) for a in JARS[producer]):
         if snapshot:
             snapshot_version, file = latest_snapshot(artifact, get)
             urls.append((f"{SNAPSHOTS}/{artifact}/{snapshot_version}/{file}", f"{artifact}-{snapshot_version}.jar"))
@@ -87,13 +87,14 @@ def main(argv=None, get=fetch):
     which = parser.add_mutually_exclusive_group(required=True)
     which.add_argument("--version", help="an OpenLineage release, e.g. 1.56.0")
     which.add_argument("--snapshot", action="store_true", help="the newest snapshot of OpenLineage's main")
+    parser.add_argument("--scala", default="2.12", help="Scala binary version of the spark jar (2.12, 2.13)")
     parser.add_argument("--path", required=True, help="download directory")
     args = parser.parse_args(argv)
 
     path = Path(args.path)
     path.mkdir(parents=True, exist_ok=True)
     try:
-        urls = jar_urls(args.producer, args.version, args.snapshot, get)
+        urls = jar_urls(args.producer, args.version, args.snapshot, get, args.scala)
     except Exception as error:  # Sonatype's metadata unreachable or unreadable
         print(f"::error title=OpenLineage snapshot not available::{error}", file=sys.stderr)
         return 1

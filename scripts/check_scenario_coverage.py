@@ -12,6 +12,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import producer_versions
 from compare_releases import release_between
 
 
@@ -47,7 +48,7 @@ def find_gaps(producer_dir, latest_ol, latest_components):
     gaps = Gaps()
     for versions_file in sorted(Path(producer_dir).glob("*/versions.json")):
         producer = versions_file.parent.name
-        versions = json.loads(versions_file.read_text())
+        versions = producer_versions.resolve(json.loads(versions_file.read_text()))
         ols = _with(versions["openlineage_versions"], latest_ol)
         cvs = _with(versions["component_version"], latest_components.get(producer))
         configs = {p.parent.name: (p, json.loads(p.read_text()))

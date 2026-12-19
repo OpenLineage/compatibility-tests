@@ -140,7 +140,10 @@ def culprit(component, failure, trigger, ran):
         if component == "dbt" and change["component"] == "dbt":
             return f"dbt release ({change['from']} → {change['to']})"
     if component in ("spark_dataproc", "hive_dataproc"):
-        families = [c["family"] for c in changes if c["component"] == "dataproc"]
+        for c in changes:  # Dataproc versions (Spark): only the failing pair's version
+            if c["component"] == "dataproc" and c.get("version") and c["version"] == failure.component_version:
+                return f"Dataproc release ({c['version']}: {c['from'] or 'new'} → {c['to']})"
+        families = [c["family"] for c in changes if c["component"] == "dataproc" and c.get("family")]
         if families:
             return f"Dataproc image update ({', '.join(families)})"
     own = [component_path("producer", component) + "/", component_path("consumer", component) + "/",
