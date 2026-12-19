@@ -112,9 +112,9 @@ def test_create_cluster_for_3_0_uses_dataproc_components_and_maven_jars(stubs):
                  env={"STUB_GCS_HAS": "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar"})
     assert result.returncode == 0, result.stderr
 
-    [curl] = recorded("curl")
-    assert curl[-1] == ("https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-bigquery/1.11.0/"
-                        "iceberg-bigquery-1.11.0.jar")
+    assert [c[-1] for c in recorded("curl")] == [
+        "https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-gcp-bundle/1.11.0/iceberg-gcp-bundle-1.11.0.jar",
+        "https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-bigquery/1.11.0/iceberg-bigquery-1.11.0.jar"]
     [create] = recorded("python")
     assert option(create, "--dataproc-image-version") == "3.0-debian13"
     assert option(create, "--optional-components") == "DELTA,ICEBERG"
@@ -122,7 +122,19 @@ def test_create_cluster_for_3_0_uses_dataproc_components_and_maven_jars(stubs):
         "gs://open-lineage-e2e/jars/spark-4.1-bigquery-0.46.2.jar",
         "gs://open-lineage-e2e/jars/postgresql-42.5.6.jar",
         "gs://spark-lib/spanner/spark-4.1-spanner-1.6.0.jar",
+        "gs://open-lineage-e2e/jars/iceberg-gcp-bundle-1.11.0.jar",
         "gs://open-lineage-e2e/jars/iceberg-bigquery-1.11.0.jar"]
+    assert "--cluster-properties" not in create
+
+
+def test_create_cluster_for_4_0_keeps_spark_catalog_the_default(stubs):
+    """4.0's ICEBERG component makes BigLake's Iceberg REST catalog the default; the Delta scenario's tables are in
+    spark_catalog."""
+    run, recorded = stubs
+    result = run("create_cluster.sh", "--dataproc-version", "4.0", "--cluster-name", "c1", "--openlineage-jars", OL_JARS)
+    assert result.returncode == 0, result.stderr
+    [create] = recorded("python")
+    assert option(create, "--cluster-properties") == "^#^spark:spark.sql.defaultCatalog=spark_catalog"
 
 
 def test_create_cluster_fails_when_a_maven_jar_is_missing(stubs):
