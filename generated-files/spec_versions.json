@@ -2,42 +2,22 @@
   "OpenLineage": {
     "major": "2",
     "minor": "0",
-    "patch": "1"
-  },
-  "OutputStatisticsOutputDatasetFacet": {
-    "major": "1",
-    "minor": "0",
     "patch": "2"
   },
-  "LifecycleStateChangeDatasetFacet": {
+  "StorageDatasetFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
   },
-  "SourceCodeLocationJobFacet": {
+  "ParentRunFacet": {
+    "major": "1",
+    "minor": "2",
+    "patch": "0"
+  },
+  "DatasetTypeDatasetFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
-  },
-  "OwnershipJobFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "ExtractionErrorRunFacet": {
-    "major": "1",
-    "minor": "1",
-    "patch": "2"
-  },
-  "SourceCodeJobFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "DataQualityMetricsInputDatasetFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "2"
   },
   "ColumnLineageDatasetFacet": {
     "major": "1",
@@ -49,17 +29,17 @@
     "minor": "1",
     "patch": "1"
   },
+  "NominalTimeRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
   "DatasetVersionDatasetFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
   },
-  "ErrorMessageRunFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "OwnershipDatasetFacet": {
+  "JobDependenciesRunFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
@@ -69,42 +49,47 @@
     "minor": "0",
     "patch": "2"
   },
-  "DocumentationJobFacet": {
+  "OwnershipJobFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
   },
-  "SchemaDatasetFacet": {
+  "EnvironmentVariablesRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "BaseSubsetDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "DataQualityMetricsDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "LifecycleStateChangeDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "SourceCodeJobFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "DocumentationDatasetFacet": {
     "major": "1",
     "minor": "1",
-    "patch": "1"
-  },
-  "DataQualityAssertionsDatasetFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "ParentRunFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "NominalTimeRunFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "StorageDatasetFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
-  },
-  "SQLJobFacet": {
-    "major": "1",
-    "minor": "0",
-    "patch": "1"
+    "patch": "0"
   },
   "SymlinksDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "DatasourceDatasetFacet": {
     "major": "1",
     "minor": "0",
     "patch": "1"
@@ -112,26 +97,146 @@
   "JobTypeJobFacet": {
     "major": "2",
     "minor": "0",
+    "patch": "4"
+  },
+  "DocumentationJobFacet": {
+    "major": "1",
+    "minor": "1",
+    "patch": "0"
+  },
+  "OutputStatisticsOutputDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "2"
+  },
+  "ExecutionParametersRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "InputStatisticsInputDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "TagsDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "OwnershipDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "TestRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "2"
+  },
+  "ExtractionErrorRunFacet": {
+    "major": "1",
+    "minor": "1",
+    "patch": "2"
+  },
+  "LineageFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "TagsRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "ParentJobFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "ErrorMessageRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
+  },
+  "DataQualityMetricsInputDatasetFacet": {
+    "major": "1",
+    "minor": "0",
     "patch": "3"
   },
-  "DatasourceDatasetFacet": {
+  "SchemaDatasetFacet": {
     "major": "1",
-    "minor": "0",
-    "patch": "1"
+    "minor": "2",
+    "patch": "0"
   },
-  "DocumentationDatasetFacet": {
+  "DataQualityAssertionsDatasetFacet": {
+    "major": "1",
+    "minor": "2",
+    "patch": "0"
+  },
+  "SourceCodeLocationJobFacet": {
+    "major": "1",
+    "minor": "1",
+    "patch": "0"
+  },
+  "TagsJobFacet": {
     "major": "1",
     "minor": "0",
-    "patch": "1"
+    "patch": "0"
+  },
+  "SQLJobFacet": {
+    "major": "1",
+    "minor": "1",
+    "patch": "0"
+  },
+  "HierarchyDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "CatalogDatasetFacet": {
+    "major": "1",
+    "minor": "1",
+    "patch": "0"
+  },
+  "GcpComposerRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "GcpComposerJobFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "GcpDataprocRunFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
   },
   "GcpLineageJobFacet": {
     "major": "1",
     "minor": "0",
     "patch": "0"
   },
-  "GcpDataprocSparkRunFacet": {
+  "FabricSparkRunFacet": {
     "major": "1",
     "minor": "0",
     "patch": "0"
+  },
+  "FabricOneLakeDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "0"
+  },
+  "IcebergCommitReportOutputDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "2"
+  },
+  "IcebergScanReportInputDatasetFacet": {
+    "major": "1",
+    "minor": "0",
+    "patch": "1"
   }
 }
