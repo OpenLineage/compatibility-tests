@@ -1,3 +1,5 @@
+import time
+
 from pyspark.sql import SparkSession
 
 spark = (
@@ -32,3 +34,7 @@ LOCATION '{table_location}'""")
 
 # Write as Delta format to GCS
 word_count.writeTo(table_name).append()
+
+# OpenLineage handles the append's end event asynchronously and Delta 4.2 needs a live session to load the table,
+# so keep the session up until the event is out (https://github.com/OpenLineage/OpenLineage/issues/4888)
+time.sleep(10)
