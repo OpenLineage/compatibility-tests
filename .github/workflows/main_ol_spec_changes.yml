@@ -128,7 +128,7 @@ jobs:
             python3 scripts/producer_versions.py "$component" | jq -c --arg ol "$latest_ol" --arg comp "$latest_comp" '
               .openlineage_versions |= (if $ol != "" and index($ol) == null then . + [$ol] else . end) |
               .component_version |= (if $comp != "" and index($comp) == null then . + [$comp] else . end) |
-              del(.component_version_source)
+              del(.component_version_source, .min_openlineage_version)
             '
           }
 

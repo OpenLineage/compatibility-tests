@@ -28,6 +28,10 @@ fills in the older ones. A Dataproc version without an entry in `runner/cluster.
 scenarios that need other libraries fail on it until they're added. From 3.0 on, Delta and Iceberg come from Dataproc's
 `DELTA` and `ICEBERG` optional components (the versions in the state file), not from our jars.
 
+`min_openlineage_version` in `versions.json` sets the lowest OpenLineage version tested from a Dataproc version up: 3.0
+and later have Spark 4, where only OpenLineage 1.53.0 and newer are tested (the first with Spark 4.2 support). Lower
+pairs of a matrix are skipped.
+
 CI (`.github/workflows/producer_spark_dataproc.yml`) creates one cluster per Dataproc version and runs every OpenLineage
 version on it, one after another. Each version's spark jar is in `/opt/openlineage/<version>/` on the master, and a job
 picks one with `spark.driver.extraClassPath`. The GCS transport is passed with `--jars`, not installed on the cluster:

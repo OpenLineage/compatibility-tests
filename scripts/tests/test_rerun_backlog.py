@@ -158,3 +158,11 @@ def test_main_writes_batches_and_summary(tmp_path, monkeypatch):
     assert json.loads(out.read_text()) == [
         {"spark_dataproc": {"openlineage_versions": ["1.40.0"], "component_version": ["3.1.3"]}}]
     assert "1 version pairs in 1 batches" in summary.read_text()
+
+
+def test_pairs_below_the_component_versions_minimum_are_not_rerun():
+    report = [entry(cv, ol, scenario("hive_insert", "FAILURE")) for cv in ("2.3", "3.0") for ol in ("1.45.0", "1.53.0")]
+    versions = {"spark_dataproc": {"component_version": ["2.3", "3.0"], "component_version_source": "dataproc",
+                                   "openlineage_versions": ["1.45.0"], "min_openlineage_version": {"3.0": "1.53.0"}}}
+    assert set(run(report, configs={"hive_insert": {}}, versions=versions)["spark_dataproc"]) == {
+        ("2.3", "1.45.0"), ("2.3", "1.53.0"), ("3.0", "1.53.0")}

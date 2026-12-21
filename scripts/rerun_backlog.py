@@ -9,7 +9,7 @@ The daily release check only runs what changed, so some results are never refres
 A rerun replaces a pair's results (report.py), so it clears fixed failures and fills gaps. The universe is the
 component versions of each producer (versions.json plus those in the report; for Spark only the tested Dataproc versions,
 producer_versions.py) x the OpenLineage versions in the report, from the lowest of the producer's versions.json up (no
-lower ones are tested);
+lower ones are tested; versions.json can set a higher minimum per component version);
 a pair needs a scenario whose config applies to it and the OpenLineage artifacts the producer downloads.
 
 Batches: the release check takes one matrix (component versions x OpenLineage versions) per producer, so pairs are
@@ -26,7 +26,7 @@ import urllib.request
 from os.path import isdir, join
 
 import producer_versions
-from compare_releases import release_between
+from compare_releases import pair_is_tested, release_between
 
 PRODUCERS = ["spark_dataproc", "hive_dataproc", "dbt"]
 MAVEN = "https://repo1.maven.org/maven2/io/openlineage"
@@ -107,6 +107,8 @@ def backlog(report, configs, versions, published, pending=()):
         for cv in sorted(component_versions, key=version_key):
             for ol in ols:
                 if floor and version_key(ol) < version_key(floor):
+                    continue
+                if not pair_is_tested(versions.get(component, {}), cv, ol):
                     continue
                 applicable = [s for s, config in configs.get(component, {}).items() if applies(config, cv, ol)]
                 if not applicable or (component, cv, ol) in retried:
