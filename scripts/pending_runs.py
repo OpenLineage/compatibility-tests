@@ -15,7 +15,7 @@ import json
 import os
 from pathlib import Path
 
-from compare_releases import release_between
+from compare_releases import pair_is_tested, release_between
 
 # written by compare_and_merge_reports.py or downloaded next to the component reports, not component results
 NOT_COMPONENT_REPORTS = {"report.json", "updated-report.json", "new-report.json", "retention-failures-report.json"}
@@ -30,6 +30,10 @@ def _part_key(part):
 
 
 def _has_valid_scenario(producer_dir, component, component_version, openlineage_version):
+    versions_file = Path(producer_dir) / component / "versions.json"
+    if versions_file.is_file() and not pair_is_tested(json.loads(versions_file.read_text()), component_version,
+                                                      openlineage_version):
+        return False
     scenarios_dir = Path(producer_dir) / component / "scenarios"
     for config_path in sorted(scenarios_dir.glob("*/config.json")):
         config = json.loads(config_path.read_text())

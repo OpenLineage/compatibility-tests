@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import producer_versions
-from compare_releases import release_between
+from compare_releases import pair_is_tested, release_between
 
 
 @dataclass
@@ -56,8 +56,8 @@ def find_gaps(producer_dir, latest_ol, latest_components):
 
         covered = set()
         for scenario, (path, config) in configs.items():
-            pairs = [(cv, ol) for cv in cvs for ol in ols
-                     if _in_range(cv, config.get("component_versions")) and _in_range(ol, config.get("openlineage_versions"))]
+            pairs = [(cv, ol) for cv in cvs for ol in ols if pair_is_tested(versions, cv, ol)
+                     and _in_range(cv, config.get("component_versions")) and _in_range(ol, config.get("openlineage_versions"))]
             if pairs:
                 covered.update(cv for cv, _ in pairs)
             else:
