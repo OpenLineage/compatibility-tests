@@ -1,7 +1,6 @@
 {
   "component_versions": {
-    "min": "3.5.0",
-    "max": "3.5.1"
+    "min": "2.3"
   },
   "openlineage_versions": {
     "min": "1.0.0",
@@ -11,6 +10,9 @@
     {
       "name": "columnLineage_test",
       "path": "events/columnLineage.json",
+      "component_versions": {
+        "max": "2.3"
+      },
       "tags": {
         "facets": [
           "columnLineage"
@@ -30,6 +32,9 @@
     {
       "name": "columnLineage_test_1.37.0",
       "path": "events/columnLineage_1.37.0.json",
+      "component_versions": {
+        "max": "2.3"
+      },
       "tags": {
         "facets": [
           "columnLineage"
@@ -85,6 +90,9 @@
     {
       "name": "schema_test",
       "path": "events/schema.json",
+      "component_versions": {
+        "max": "2.3"
+      },
       "tags": {
         "facets": [
           "schema"
@@ -94,6 +102,9 @@
     {
       "name": "dataSource_test",
       "path": "events/dataSource.json",
+      "component_versions": {
+        "max": "2.3"
+      },
       "tags": {
         "facets": [
           "dataSource"
@@ -130,6 +141,9 @@
     {
       "name": "run_event_test",
       "path": "events/run_event.json",
+      "component_versions": {
+        "max": "2.3"
+      },
       "tags": {
         "facets": [
           "run_event"

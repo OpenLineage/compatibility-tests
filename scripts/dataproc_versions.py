@@ -7,6 +7,7 @@
           (the images' goog-dataproc-version labels lag behind). Also writes the problems found as checks (JSON).
           A version whose docs can't be read keeps its last known dates and components; its release is then the
           newest labelled image of its family in the GCP image list, when that's newer than the known one.
+  changed prints the tested versions that are new or got a new release between two state files, as a JSON list.
   issues  keeps one `dataproc-check` issue per problem in sync with the checks (--dry-run prints the plan).
 
 Problems (each an issue, key dataproc:<check>:<version or "list">):
@@ -179,6 +180,13 @@ def detect(state, today, get, labelled):
     return {"min_version": min_version, "versions": versions}, checks
 
 
+def changed(old, new, today):
+    """Tested versions of `new` that `old` doesn't have, or with another release."""
+    before = old.get("versions", {})
+    return [v for v in tested(new, today)
+            if v not in before or before[v].get("release") != new["versions"][v].get("release")]
+
+
 def changes_summary(old, new, today):
     """Markdown: what changed and which versions are tested."""
     lines = []
@@ -237,6 +245,10 @@ def main(argv=None):
     det.add_argument("--out", required=True, help="the updated state file")
     det.add_argument("--checks", required=True, help="the problems found, for `issues`")
     det.add_argument("--today", type=date.fromisoformat, default=date.today())
+    chg = sub.add_parser("changed", help="tested versions that are new or got a new release, as a JSON list")
+    chg.add_argument("--old", default=STATE_FILE)
+    chg.add_argument("--new", required=True, help="missing: nothing changed")
+    chg.add_argument("--today", type=date.fromisoformat, default=date.today())
     iss = sub.add_parser("issues", help="sync the dataproc-check issues with the checks")
     iss.add_argument("--checks", required=True)
     iss.add_argument("--state", required=True, help="the updated state file")
@@ -254,6 +266,15 @@ def main(argv=None):
         for c in checks:
             if c.alarm:
                 print(f"- problem: {c.title}")
+        return 0
+
+    if args.command == "changed":
+        old = load(args.old)
+        try:
+            new = load(args.new)
+        except FileNotFoundError:
+            new = old
+        print(json.dumps(changed(old, new, args.today)))
         return 0
 
     gh = Gh(args.repo)

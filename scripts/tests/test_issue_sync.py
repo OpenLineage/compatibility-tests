@@ -185,6 +185,13 @@ DBT_FAILURE = issue_sync.Failure("1.8.0", "1.55.0", "t", "semantics", ["x"])
     ("spark_dataproc", FAILURE, {"changes": [{"component": "dataproc", "family": "dataproc-2-2-ubu22", "from": "a",
                                               "to": "b"}]},
      "Dataproc image update (dataproc-2-2-ubu22)"),
+    ("spark_dataproc", issue_sync.Failure("2.3", "1.56.0", "t", "semantics", ["x"]),
+     {"changes": [{"component": "dataproc", "version": "3.0", "from": "3.0.7", "to": "3.0.8"},
+                  {"component": "dataproc", "version": "2.3", "from": "2.3.39", "to": "2.3.40"}]},
+     "Dataproc release (2.3: 2.3.39 → 2.3.40)"),
+    ("spark_dataproc", issue_sync.Failure("2.3", "1.56.0", "t", "semantics", ["x"]),
+     {"changes": [{"component": "dataproc", "version": "3.0", "from": "3.0.7", "to": "3.0.8"}]},
+     "unknown (no version change: a flaky run or the environment)"),
     ("spark_dataproc", FAILURE, {"changes": [], "commits": [
         {"sha": "abcdef123", "subject": "dbt: fix", "paths": ["producer/dbt/runner/run.sh"]},
         {"sha": "1234567aa", "subject": "spark: new scenario", "paths": ["producer/spark_dataproc/scenarios/x/config.json"]}]},

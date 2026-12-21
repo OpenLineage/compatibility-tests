@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Makes sure the OpenLineage spark and GCS transport jars of the given versions are in the shared GCS jar
-# directory, and prints '<version>:<spark jar>:<gcs transport jar>' entries separated by semicolons,
+# Makes sure the OpenLineage spark jar (for the --scala binary version, default 2.12) and GCS transport jar of the given
+# versions are in the shared GCS jar directory, and prints '<version>:<spark jar>:<gcs transport jar>' entries separated by semicolons,
 # as expected by runner/create_cluster.sh --openlineage-jars and runner/run_scenarios.sh.
 #
 # Released jars are downloaded from Maven and uploaded only when they are missing from the directory.
@@ -11,17 +11,19 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 [--snapshots] [--jars-dir gs://...] <version>..." >&2
+  echo "Usage: $0 [--snapshots] [--scala 2.12|2.13] [--jars-dir gs://...] <version>..." >&2
   exit 1
 }
 
 jars_dir="gs://open-lineage-e2e/jars"
 snapshots=false
+scala=2.12
 versions=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --snapshots) snapshots=true; shift ;;
     --jars-dir) jars_dir="${2%/}"; shift 2 ;;
+    --scala) scala="$2"; shift 2 ;;
     -*) usage ;;
     *) versions+=("$1"); shift ;;
   esac
@@ -55,9 +57,9 @@ release_jar() {
 snapshot_spark=""
 snapshot_gcs=""
 if [[ "$snapshots" == "true" ]]; then
-  python3 "$(dirname "$0")/../../../dev/dataproc/get_openlineage_jars.py" spark --snapshot \
+  python3 "$(dirname "$0")/../../../dev/dataproc/get_openlineage_jars.py" spark --snapshot --scala "$scala" \
     --path "$download_dir/snapshots" > /dev/null
-  snapshot_spark=$(cd "$download_dir/snapshots" && ls openlineage-spark_2.12-*.jar 2> /dev/null | head -n 1 || true)
+  snapshot_spark=$(cd "$download_dir/snapshots" && ls "openlineage-spark_$scala"-*.jar 2> /dev/null | head -n 1 || true)
   snapshot_gcs=$(cd "$download_dir/snapshots" && ls transports-gcs-*.jar 2> /dev/null | head -n 1 || true)
   for file in $snapshot_spark $snapshot_gcs; do
     gcloud storage cp "$download_dir/snapshots/$file" "$jars_dir/$file" >&2
@@ -67,7 +69,7 @@ fi
 entries=()
 for version in "${versions[@]}"; do
   spark_jar="$snapshot_spark"
-  if [[ -z "$spark_jar" ]]; then spark_jar=$(release_jar openlineage-spark_2.12 "$version"); fi
+  if [[ -z "$spark_jar" ]]; then spark_jar=$(release_jar "openlineage-spark_$scala" "$version"); fi
   gcs_jar="$snapshot_gcs"
   if [[ -z "$gcs_jar" ]]; then gcs_jar=$(release_jar transports-gcs "$version"); fi
   entries+=("$version:$spark_jar:$gcs_jar")

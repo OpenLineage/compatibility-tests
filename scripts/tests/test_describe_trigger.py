@@ -34,6 +34,15 @@ def test_new_dataproc_family():
         {"component": "dataproc", "family": "dataproc-2-3-deb12", "from": "", "to": "img-9"}]
 
 
+def test_dataproc_version_changes():
+    old = {"versions": {"2.3": {"release": "2.3.39"}, "3.0": {"release": "3.0.7"}}}
+    new = {"versions": {"2.3": {"release": "2.3.40"}, "3.0": {"release": "3.0.7"}, "4.0": {"release": "4.0.2"}}}
+    changes = describe_trigger.dataproc_changes(old, new)
+    assert changes == [{"component": "dataproc", "version": "2.3", "from": "2.3.39", "to": "2.3.40"},
+                       {"component": "dataproc", "version": "4.0", "from": "", "to": "4.0.2"}]
+    assert summary(describe_trigger.describe("release", changes, [])) == "Dataproc 2.3 2.3.39 → 2.3.40, Dataproc 4.0 new → 4.0.2"
+
+
 def test_no_change_and_dispatch_is_a_manual_run():
     trigger = describe_trigger.describe("manual", release_changes(RELEASES, RELEASES), [])
     assert trigger["changes"] == []

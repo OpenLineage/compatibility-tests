@@ -16,10 +16,6 @@
     "latest_version": "1.56.0"
   },
   {
-    "name": "dataproc-2-2-ubu22",
-    "latest_version": "dataproc-2-2-ubu22-20261213-103908-rc01"
-  },
-  {
     "name": "dataproc-2-3-deb12",
     "latest_version": "dataproc-2-3-deb12-20261213-103908-rc01"
   }

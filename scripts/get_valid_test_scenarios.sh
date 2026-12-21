@@ -19,6 +19,18 @@ version_check() {
   [[ $version -ge $min && $version -le $max ]]
 }
 
+# "min_openlineage_version" of the producer's versions.json: {component version: lowest OpenLineage version tested on it},
+# an entry counts from its component version up, until the next entry (pair_is_tested in compare_releases.py)
+versions_file="$scenario_path/../versions.json"
+if [[ -f "$versions_file" ]]; then
+  tested=$(jq -r --arg cv "$component_version" --arg ol "$openlineage_version" '
+    def vkey: (split(".") | map(tonumber)) + [0, 0] | .[:3];
+    .min_openlineage_version // {} | to_entries
+    | map(select((.key | vkey) <= ($cv | vkey))) | max_by(.key | vkey)
+    | . == null or (.value | vkey) <= ($ol | vkey)' "$versions_file") || exit 1
+  [[ "$tested" == "true" ]] || { echo ""; exit 0; }
+fi
+
 valid_scenarios=""
 for dir in "$scenario_path"/*; do
     config_file="${dir}/config.json"

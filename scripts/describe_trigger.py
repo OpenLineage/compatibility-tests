@@ -1,8 +1,9 @@
 """Describe what triggered a run of the release check or the spec-change check, as trigger.json for issue_sync.py.
 
   kind     release | spec_change | manual | historical_rerun
-  changes  [{component: openlineage|dbt|dataproc, from, to, family?}]: new releases picked up by this run (release
-           check: releases.json vs updated-releases.json), or [{component: spec, name, from, to}] for spec changes
+  changes  [{component: openlineage|dbt|dataproc, from, to, family?, version?}]: new releases picked up by this run
+           (release check: releases.json vs updated-releases.json, Dataproc image families; dataproc_versions.json vs
+           the detected one, Dataproc versions), or [{component: spec, name, from, to}] for spec changes
   commits  [{sha, subject, paths}]: commits to this repo since the last `[bot] update report` commit that touched a
            producer, a consumer or the shared code (bot commits left out)
 
@@ -44,6 +45,15 @@ def release_changes(old, new):
         elif name.startswith("dataproc-"):
             changes.append({"component": "dataproc", "family": name, "from": before.get(name, ""), "to": version})
     return changes
+
+
+def dataproc_changes(old, new):
+    """old/new: dataproc_versions.json states. A new version has from ""."""
+    before = old.get("versions", {})
+    return [{"component": "dataproc", "version": version, "from": before.get(version, {}).get("release", ""),
+             "to": info.get("release", "")}
+            for version, info in new.get("versions", {}).items()
+            if before.get(version, {}).get("release") != info.get("release")]
 
 
 def spec_version(v):
@@ -90,6 +100,8 @@ def summary(trigger):
             parts.append(f"OpenLineage {c['from']} → {c['to']}")
         elif c["component"] == "dbt":
             parts.append(f"dbt {c['from']} → {c['to']}")
+        elif c["component"] == "dataproc" and c.get("version"):
+            parts.append(f"Dataproc {c['version']} {c['from'] or 'new'} → {c['to']}")
         elif c["component"] == "dataproc":
             parts.append(f"Dataproc image family {c['family']} updated")
         elif c["component"] == "spec":
@@ -114,6 +126,8 @@ def main(argv=None):
     parser.add_argument("--run-url", default="")
     parser.add_argument("--releases", help="releases.json before this run")
     parser.add_argument("--updated-releases", help="updated-releases.json (missing when nothing changed)")
+    parser.add_argument("--dataproc-versions", help="dataproc_versions.json before this run")
+    parser.add_argument("--updated-dataproc-versions", help="the detected Dataproc versions (missing: none detected)")
     parser.add_argument("--spec-versions", help="spec_versions.json before this run")
     parser.add_argument("--updated-spec-versions", help="updated spec versions (missing when nothing changed)")
     parser.add_argument("--no-commits", action="store_true", help="don't look at git history")
@@ -124,6 +138,9 @@ def main(argv=None):
     if args.releases:
         old = load(args.releases, [])
         changes += release_changes(old, load(args.updated_releases, old))
+    if args.dataproc_versions:
+        old = load(args.dataproc_versions, {})
+        changes += dataproc_changes(old, load(args.updated_dataproc_versions, old))
     if args.spec_versions:
         old = load(args.spec_versions, {})
         changes += spec_changes(old, load(args.updated_spec_versions, old))

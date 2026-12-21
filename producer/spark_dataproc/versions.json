@@ -1,9 +1,10 @@
 {
   "openlineage_versions": [
-    "1.30.0",
-    "1.32.0"
+    "1.45.0",
+    "1.54.0"
   ],
-  "component_version": [
-    "3.5.1"
-  ]
+  "min_openlineage_version": {
+    "3.0": "1.54.0"
+  },
+  "component_version_source": "dataproc"
 }

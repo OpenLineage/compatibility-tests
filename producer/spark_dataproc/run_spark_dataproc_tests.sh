@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Runs the Spark scenarios for one Spark version x OpenLineage version on a Dataproc cluster, the way CI does
+# Runs the Spark scenarios for one Dataproc version x OpenLineage version on a Dataproc cluster, the way CI does
 # (.github/workflows/producer_spark_dataproc.yml), and validates the events. See "Run locally, as CI does" in README.md.
 #
 #   1. a virtualenv with dev/dataproc/requirements.txt (cached, reused by later runs)
@@ -26,7 +26,7 @@ usage() {
   cat >&2 <<USAGE
 Usage: $0 --component-version V --openlineage-version OL [options]
 
-  --component-version V        Spark version, a key of "releases" in runner/cluster.json (e.g. 3.5.1)
+  --component-version V        Dataproc version, a key of generated-files/dataproc_versions.json (e.g. 2.3)
   --openlineage-version OL     OpenLineage release, e.g. 1.55.0
   --scenarios 's1;s2'          scenarios to run (default: every scenario valid for the versions)
   --spark-jar PATH             openlineage-spark jar to test instead of the release from Maven (e.g. a local build);
@@ -85,7 +85,7 @@ echo "== 2. Scenarios"
 selected="$scenarios"
 if [[ -z "$scenarios" ]]; then
   scenarios=$("$REPO_ROOT/scripts/get_valid_test_scenarios.sh" "$SPARK_DIR/scenarios" "$component_version" "$ol_version")
-  [[ -n "$scenarios" ]] || { echo "No scenario is valid for Spark $component_version and OpenLineage $ol_version" >&2; exit 1; }
+  [[ -n "$scenarios" ]] || { echo "No scenario is valid for Dataproc $component_version and OpenLineage $ol_version" >&2; exit 1; }
 fi
 echo "$scenarios"
 if [[ "$scenarios" == *cloudsql* && ( -z "${POSTGRESQL_USER:-}" || -z "${POSTGRESQL_PASSWORD:-}" ) ]]; then
@@ -93,7 +93,11 @@ if [[ "$scenarios" == *cloudsql* && ( -z "${POSTGRESQL_USER:-}" || -z "${POSTGRE
 fi
 
 echo "== 3. OpenLineage jars"
-openlineage_jars=$("$SPARK_DIR/runner/stage_openlineage_jars.sh" --jars-dir "gs://$GCS_BUCKET/jars" "$ol_version")
+# the spark jar built for the Scala of the Dataproc version (2.12.18 -> 2.12)
+scala=$(jq -r --arg v "$component_version" '.versions[$v].components.scala // "2.12.0"' \
+  "$REPO_ROOT/generated-files/dataproc_versions.json")
+openlineage_jars=$("$SPARK_DIR/runner/stage_openlineage_jars.sh" --scala "${scala%.*}" --jars-dir "gs://$GCS_BUCKET/jars" \
+  "$ol_version")
 if [[ -n "$spark_jar" ]]; then
   # a local build: a directory per content, so it never reuses (or replaces) another jar with the same name
   local_dir="local/$(shasum "$spark_jar" | cut -c1-12)"
@@ -114,14 +118,14 @@ else
     # shellcheck disable=SC2064  # expand now: the names are fixed from here on
     trap "'$REPO_ROOT/dev/dataproc/delete_cluster.sh' --cluster-name '$cluster_name' --project '$GCP_PROJECT' --region '$GCP_REGION'" EXIT
   fi
-  "$SPARK_DIR/runner/create_cluster.sh" --spark-release "$component_version" --cluster-name "$cluster_name" \
+  "$SPARK_DIR/runner/create_cluster.sh" --dataproc-version "$component_version" --cluster-name "$cluster_name" \
     --openlineage-jars "$openlineage_jars" "${gcp[@]}"
 fi
 
 echo "== 5. Run"
 # its own GCS directory and table suffix, so it doesn't mix with CI or earlier runs on the same cluster
 run_key="local-$(dataproc_user_slug)-$(date +%s)"
-"$SPARK_DIR/runner/run_scenarios.sh" --cluster-name "$cluster_name" --spark-release "$component_version" \
+"$SPARK_DIR/runner/run_scenarios.sh" --cluster-name "$cluster_name" --dataproc-version "$component_version" \
   --ol-release "$ol_version" --scenarios "$scenarios" --openlineage-jars "$openlineage_jars" --run-key "$run_key" \
   --logs-dir "$logs_dir" --events-dir "$events_dir" \
   --scenario-suffix "$(dataproc_user_slug)-${component_version//./}-${ol_version//./}" "${gcp[@]}"

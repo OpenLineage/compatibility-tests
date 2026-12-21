@@ -41,6 +41,24 @@ def test_two_part_component_versions_are_rerun():
     assert run(report, configs=configs) == {"spark_dataproc": {("2.3", "1.40.0"): "failing: hive_insert"}}
 
 
+def test_spark_reruns_only_the_tested_dataproc_versions():
+    report = [entry("3.5.1", "1.40.0", scenario("hive_insert", "FAILURE")),
+              entry("2.3", "1.40.0", scenario("hive_insert", "FAILURE"))]
+    versions = {"spark_dataproc": {"component_version": ["2.3"], "component_version_source": "dataproc",
+                                   "openlineage_versions": []}}
+    assert run(report, configs={"hive_insert": {}}, versions=versions) == {
+        "spark_dataproc": {("2.3", "1.40.0"): "failing: hive_insert"}}
+
+
+def test_openlineage_versions_below_the_matrix_are_not_rerun():
+    report = [entry("2.3", "1.40.0", scenario("hive_insert", "FAILURE")),
+              entry("2.3", "1.45.0", scenario("hive_insert", "FAILURE"))]
+    versions = {"spark_dataproc": {"component_version": ["2.3"], "component_version_source": "dataproc",
+                                   "openlineage_versions": ["1.45.0"]}}
+    assert run(report, configs={"hive_insert": {}}, versions=versions) == {
+        "spark_dataproc": {("2.3", "1.45.0"): "failing: hive_insert"}}
+
+
 def test_failing_pair_is_rerun():
     report = [entry("3.5.1", "1.40.0", scenario("spanner", "FAILURE"), scenario("hive_insert"))]
     assert run(report) == {"spark_dataproc": {("3.5.1", "1.40.0"): "failing: spanner"}}
@@ -140,3 +158,11 @@ def test_main_writes_batches_and_summary(tmp_path, monkeypatch):
     assert json.loads(out.read_text()) == [
         {"spark_dataproc": {"openlineage_versions": ["1.40.0"], "component_version": ["3.1.3"]}}]
     assert "1 version pairs in 1 batches" in summary.read_text()
+
+
+def test_pairs_below_the_component_versions_minimum_are_not_rerun():
+    report = [entry(cv, ol, scenario("hive_insert", "FAILURE")) for cv in ("2.3", "3.0") for ol in ("1.45.0", "1.53.0")]
+    versions = {"spark_dataproc": {"component_version": ["2.3", "3.0"], "component_version_source": "dataproc",
+                                   "openlineage_versions": ["1.45.0"], "min_openlineage_version": {"3.0": "1.53.0"}}}
+    assert set(run(report, configs={"hive_insert": {}}, versions=versions)["spark_dataproc"]) == {
+        ("2.3", "1.45.0"), ("2.3", "1.53.0"), ("3.0", "1.53.0")}
