@@ -3899,7 +3899,7 @@
       },
       {
         "name": "spark_dataproc_simple_producer_test",
-        "status": "FAILURE",
+        "status": "SUCCESS",
         "tests": [
           {
             "name": "process",
@@ -3940,12 +3940,10 @@
           },
           {
             "name": "link",
-            "status": "FAILURE",
+            "status": "SUCCESS",
             "validation_type": "semantics",
             "entity_type": "link",
-            "details": [
-              "event 2024-10-17T09:18:26.825Z, no matching entity"
-            ],
+            "details": [],
             "tags": {
               "facets": [
                 "run_event"
