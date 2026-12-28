@@ -342,7 +342,10 @@ def process_scenario(validator, handler, scenario_name, dump):
         else:
             consumer_config = handler.read_consumer_config(scenario_name)
             validation_events = handler.load_validation_events(scenario_name, consumer_config)
-            scenario.update(validate_with_link_retries(validator, handler, scenario_name, validation_events))
+            semantics = validate_with_link_retries(validator, handler, scenario_name, validation_events)
+            # keep the syntax tests next to the semantic ones: they carry the scenario's openlineage_version tag,
+            # which the compatibility tables need (Scenario.update replaces the tests)
+            scenario = Scenario.simplified(scenario_name, {**scenario.tests, **semantics.tests})
 
     handler.clean_up()
     log(f"=== {scenario_name}: {scenario.status} in {int(time.time() - start)}s ===")
