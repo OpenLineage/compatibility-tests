@@ -24,3 +24,9 @@ Facets present in the events:
 - SQLJobFacet
 - SchemaDatasetFacet
 - SymlinksDatasetFacet
+
+
+# Known failures
+
+The tests that check the Spanner namespace run only on Dataproc 2.3. From 3.0 on the scenario uses Spanner connector
+1.6.0, which reports the namespace without the `spanner://` scheme.

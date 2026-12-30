@@ -1,6 +1,6 @@
 import pytest
 
-from compare_releases import release_between, version_to_number
+from compare_releases import pair_is_tested, release_between, version_to_number
 
 
 def test_two_part_versions_count_as_patch_zero():
@@ -28,3 +28,21 @@ def test_release_between(release, low, high, expected):
 def test_other_strings_are_not_releases(version):
     with pytest.raises(ValueError):
         version_to_number(version)
+
+
+@pytest.mark.parametrize("component_version, openlineage_version, expected", [
+    ("2.3", "1.45.0", True),
+    ("3.0", "1.52.0", False),
+    ("3.0", "1.53.0", True),
+    ("4.0", "1.45.0", False),
+    ("4.0", "1.56.0", True),
+    ("5.0", "1.56.0", False),
+    ("10.0", "1.60.0", True),
+])
+def test_min_openlineage_version_counts_from_its_component_version_up(component_version, openlineage_version, expected):
+    versions = {"min_openlineage_version": {"5.0": "1.60.0", "3.0": "1.53.0"}}
+    assert pair_is_tested(versions, component_version, openlineage_version) is expected
+
+
+def test_every_pair_is_tested_without_a_minimum():
+    assert pair_is_tested({}, "3.0", "1.0.0")

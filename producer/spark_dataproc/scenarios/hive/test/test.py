@@ -12,9 +12,10 @@ spark.sql(f"USE {namespace};")
 spark.sql("DROP TABLE IF EXISTS t1;")
 spark.sql("DROP TABLE IF EXISTS t2;")
 
-spark.sql("CREATE TABLE IF NOT EXISTS t1 (a INT, b STRING);")
+# STORED AS TEXTFILE: Spark 4 creates data source (parquet) tables by default, so the insert wouldn't be a Hive insert
+spark.sql("CREATE TABLE IF NOT EXISTS t1 (a INT, b STRING) STORED AS TEXTFILE;")
 spark.sql("INSERT INTO t1 VALUES (1,2),(3,4);")
-spark.sql("CREATE TABLE IF NOT EXISTS t2 AS SELECT * FROM t1;")
+spark.sql("CREATE TABLE IF NOT EXISTS t2 STORED AS TEXTFILE AS SELECT * FROM t1;")
 
 time.sleep(3)
 

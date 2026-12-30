@@ -22,11 +22,11 @@ source "$REPO_ROOT/dev/lib/status.sh"
 
 usage() {
   cat >&2 <<USAGE
-Usage: $0 --cluster-name NAME --spark-release V --ol-release OL --scenarios 's1;s2' --openlineage-jars LIST
+Usage: $0 --cluster-name NAME --dataproc-version V --ol-release OL --scenarios 's1;s2' --openlineage-jars LIST
           --run-key KEY --logs-dir DIR [options]
 
   --cluster-name NAME          cluster to run on (runner/create_cluster.sh, with this OpenLineage version)
-  --spark-release V            Spark release of the cluster
+  --dataproc-version V         Dataproc version of the cluster
   --ol-release OL              OpenLineage version to run with
   --scenarios LIST             scenarios to run, separated by ';' (see scripts/get_valid_test_scenarios.sh)
   --openlineage-jars LIST      as given to runner/create_cluster.sh; picks the GCS transport jar of OL
@@ -46,12 +46,12 @@ warn() {
   if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::warning::$1"; else echo "WARNING: $1" >&2; fi
 }
 
-cluster_name="" spark_release="" ol_release="" scenarios="" openlineage_jars="" run_key="" logs_dir="" events_dir=""
+cluster_name="" dataproc_version="" ol_release="" scenarios="" openlineage_jars="" run_key="" logs_dir="" events_dir=""
 scenario_suffix="" credentials_file=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --cluster-name) cluster_name="$2"; shift 2 ;;
-    --spark-release) spark_release="$2"; shift 2 ;;
+    --dataproc-version) dataproc_version="$2"; shift 2 ;;
     --ol-release) ol_release="$2"; shift 2 ;;
     --scenarios) scenarios="$2"; shift 2 ;;
     --openlineage-jars) openlineage_jars="$2"; shift 2 ;;
@@ -67,10 +67,10 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1" >&2; usage ;;
   esac
 done
-[[ -n "$cluster_name" && -n "$spark_release" && -n "$ol_release" && -n "$scenarios" && -n "$openlineage_jars" \
+[[ -n "$cluster_name" && -n "$dataproc_version" && -n "$ol_release" && -n "$scenarios" && -n "$openlineage_jars" \
    && -n "$run_key" && -n "$logs_dir" ]] || usage
-scenario_suffix="${scenario_suffix:-${spark_release//./}-${ol_release//./}}"
-pair_dir="$run_key/$spark_release/$ol_release"
+scenario_suffix="${scenario_suffix:-${dataproc_version//./}-${ol_release//./}}"
+pair_dir="$run_key/$dataproc_version/$ol_release"
 
 # the spark jar is on the master (create_cluster.sh) and goes on the driver classpath; the GCS transport goes through
 # --jars: since 1.40.0 it bundles its own Woodstox, which breaks Hadoop's configuration parsing on the system classpath
@@ -96,9 +96,9 @@ args=(--project-id "$GCP_PROJECT" --region "$GCP_REGION" --cluster-name "$cluste
 [[ -n "$events_dir" ]] && args+=(--output-directory "$events_dir")
 [[ -n "$credentials_file" ]] && args+=(--credentials-file "$credentials_file")
 
-echo "Running scenarios for Spark $spark_release, OpenLineage $ol_release: $scenarios"
+echo "Running scenarios for Dataproc $dataproc_version, OpenLineage $ol_release: $scenarios"
 python "$REPO_ROOT/dev/dataproc/dataproc_workflow.py" run-scenarios "${args[@]}" \
-  || warn "Some scenarios failed for Spark $spark_release, OpenLineage $ol_release"
+  || warn "Some scenarios failed for Dataproc $dataproc_version, OpenLineage $ol_release"
 
 if [[ ! -f "$logs_dir/status.json" ]]; then
   status_init "$logs_dir/status.json"

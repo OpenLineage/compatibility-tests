@@ -50,6 +50,11 @@ def test_spark_release_jars_come_from_maven_central():
          "transports-gcs-1.56.0.jar")]
 
 
+def test_spark_jar_for_scala_2_13():
+    assert [name for _, name in jars.jar_urls("spark", "1.56.0", scala="2.13")] == [
+        "openlineage-spark_2.13-1.56.0.jar", "transports-gcs-1.56.0.jar"]
+
+
 def test_hive_needs_only_the_hive_jar():
     assert [name for _, name in jars.jar_urls("hive", "1.56.0")] == ["openlineage-hive-1.56.0.jar"]
 

@@ -7,7 +7,7 @@
   "run": {
     "facets": {
       "processing_engine": {
-        "version": "3.5.3",
+        "version": "{{ match(result, '\\d+\\.\\d+\\.\\d+.*') }}",
         "name": "spark",
         "openlineageAdapterVersion": "{{ any(result) }}"
       }

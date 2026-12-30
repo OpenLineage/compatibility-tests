@@ -19,6 +19,7 @@ Usage: $0 --cluster-name NAME --image-version VERSION [options]
   --metadata K=V,...            cluster metadata
   --properties P=V,...          cluster properties, e.g. hive:hive.conf.validation=false
   --init-actions gs://...,...   initialization actions
+  --optional-components A,B     Dataproc optional components, e.g. DELTA,ICEBERG
   --master-machine-type TYPE    master machine type (default n1-standard-2)
   --project PROJECT             GCP project (default $GCP_PROJECT)
   --region REGION               region (default $GCP_REGION)
@@ -27,7 +28,7 @@ USAGE
   exit "${1:-1}"
 }
 
-cluster_name="" image_version="" metadata="" properties="" init_actions="" master_machine_type="" credentials_file=""
+cluster_name="" image_version="" metadata="" properties="" init_actions="" optional_components="" master_machine_type="" credentials_file=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --cluster-name) cluster_name="$2"; shift 2 ;;
@@ -35,6 +36,7 @@ while [[ $# -gt 0 ]]; do
     --metadata) metadata="$2"; shift 2 ;;
     --properties) properties="$2"; shift 2 ;;
     --init-actions) init_actions="$2"; shift 2 ;;
+    --optional-components) optional_components="$2"; shift 2 ;;
     --master-machine-type) master_machine_type="$2"; shift 2 ;;
     --project) GCP_PROJECT="$2"; shift 2 ;;
     --region) GCP_REGION="$2"; shift 2 ;;
@@ -49,6 +51,7 @@ args=(--project-id "$GCP_PROJECT" --region "$GCP_REGION" --cluster-name "$cluste
 [[ -n "$metadata" ]] && args+=(--metadata "$metadata")
 [[ -n "$properties" ]] && args+=(--cluster-properties "$properties")
 [[ -n "$init_actions" ]] && args+=(--initialization-actions "$init_actions")
+[[ -n "$optional_components" ]] && args+=(--optional-components "$optional_components")
 [[ -n "$master_machine_type" ]] && args+=(--master-machine-type "$master_machine_type")
 [[ -n "$credentials_file" ]] && args+=(--credentials-file "$credentials_file")
 

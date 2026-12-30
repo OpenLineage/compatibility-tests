@@ -122,3 +122,13 @@ def test_summary_lists_pending_parts():
     text = summary([dict(part("spark_dataproc", "3.5.1", "1.55.0"), failures=3, first_failed_run=RUN_1, last_failed_run=RUN_2)])
     assert "spark_dataproc" in text and "3.5.1" in text and "1.55.0" in text and "| 3 |" in text
     assert summary([]) == "No parts without a result.\n"
+
+
+def test_plan_drops_pairs_below_the_minimum_openlineage_version(producer_dir):
+    (producer_dir / "spark_dataproc" / "versions.json").write_text(
+        json.dumps({"min_openlineage_version": {"3.0": "1.53.0"}}))
+    planned = plan({"spark_dataproc": {"component_version": ["2.3", "3.0"],
+                                       "openlineage_versions": ["1.45.0", "1.53.0"]}},
+                   run_scenarios=False, run_dataplex=False, producer_dir=producer_dir)
+    assert planned == [part("spark_dataproc", "2.3", "1.45.0"), part("spark_dataproc", "2.3", "1.53.0"),
+                       part("spark_dataproc", "3.0", "1.53.0")]

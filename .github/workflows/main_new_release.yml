@@ -112,7 +112,11 @@ jobs:
             | tee -a "$GITHUB_STEP_SUMMARY"
 
   initialize_workflow:
-    needs: find-dataproc-images
+    needs:
+      - find-dataproc-images
+      - dataproc-versions
+    # without the detected Dataproc versions, nothing counts as a new Dataproc release
+    if: ${{ !cancelled() && needs.find-dataproc-images.result == 'success' }}
     runs-on: ubuntu-latest
     outputs:
       run_scenarios: ${{ steps.set-matrix-values.outputs.run_scenarios }}
@@ -136,7 +140,22 @@ jobs:
         with:
           fetch-depth: 0  # describe_trigger.py lists the commits since the last report update
 
-      # finds new releases of OpenLineage, dbt and Dataproc (new images in the image families we test)
+      # the Dataproc versions the dataproc-versions job read from the docs
+      - name: Get the detected Dataproc versions
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: updated-dataproc-versions
+          path: generated-files/
+
+      # tested Dataproc versions that are new or got a new release: Spark runs them
+      - name: Find new Dataproc releases
+        id: dataproc-changes
+        run: |
+          echo "changed_versions=$(python3 scripts/dataproc_versions.py changed \
+            --new generated-files/updated-dataproc-versions.json)" | tee -a "$GITHUB_OUTPUT"
+
+      # finds new releases of OpenLineage, dbt and Dataproc (new images in the image families Hive runs on)
       - name: Select components to run
         id: select-components
         env:
@@ -152,6 +171,8 @@ jobs:
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --releases generated-files/releases.json \
             --updated-releases generated-files/updated-releases.json \
+            --dataproc-versions generated-files/dataproc_versions.json \
+            --updated-dataproc-versions generated-files/updated-dataproc-versions.json \
             --out trigger.json
 
       - uses: actions/upload-artifact@v4
@@ -183,6 +204,7 @@ jobs:
           LATEST_DBT: ${{ steps.select-components.outputs.dbt_release }}
           DBT_CHANGED: ${{ steps.select-components.outputs.dbt_changed || 'false' }}
           DATAPROC_CHANGED_FAMILIES: ${{ steps.select-components.outputs.dataproc_changed_families || '[]' }}
+          DATAPROC_CHANGED_VERSIONS: ${{ steps.dataproc-changes.outputs.changed_versions || '[]' }}
           FORCE_ALL: ${{ github.event_name == 'workflow_dispatch' }}
         run: ./scripts/get_release_matrices.sh | tee -a $GITHUB_OUTPUT
 

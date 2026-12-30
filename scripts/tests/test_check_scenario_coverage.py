@@ -54,3 +54,11 @@ def test_command_line_warns_and_exits_zero(tmp_path):
     # the repo's current gaps (2026-11): bigtable is capped at OL 1.0.0, dbt's latest release has no scenario
     assert "::warning file=producer/spark_dataproc/scenarios/bigtable/config.json::" in result.stdout
     assert "dbt" in summary.read_text()
+
+
+def test_a_scenario_only_valid_below_the_minimum_openlineage_version_never_runs(producer_dir):
+    (producer_dir / "spark_dataproc" / "versions.json").write_text(json.dumps({
+        "component_version": ["3.5.1"], "openlineage_versions": ["1.0.0"],
+        "min_openlineage_version": {"3.5.0": "1.53.0"}}))
+    gaps = find_gaps(producer_dir, latest_ol="1.55.0", latest_components={})
+    assert [(g.producer, g.scenario) for g in gaps.never_running] == [("spark_dataproc", "bigtable")]

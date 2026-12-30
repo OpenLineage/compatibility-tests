@@ -213,6 +213,7 @@ async def create_cluster(
     initialization_actions: typing.List[str],
     credentials: Credentials,
     master_machine_type: str = "n1-standard-2",
+    optional_components: typing.List[str] = (),
 ) -> None:
     """
     Asynchronously creates a Dataproc cluster.
@@ -253,6 +254,7 @@ async def create_cluster(
             "software_config": {
                 "image_version": dataproc_img_version,
                 "properties": properties,
+                "optional_components": list(optional_components),
             },
             "initialization_actions": [
                 {"executable_file": a} for a in initialization_actions
@@ -615,6 +617,7 @@ async def create_cluster_command(args):
         initialization_actions=initialization_actions,
         credentials=credentials,
         master_machine_type=args.master_machine_type,
+        optional_components=[c for c in args.optional_components.split(",") if c],
     )
 
 
@@ -827,6 +830,12 @@ def main():
         required=False,
         default="",
         help="Cluster metadata as key=value pairs separated by commas",
+    )
+    parser_create.add_argument(
+        "--optional-components",
+        required=False,
+        default="",
+        help="Dataproc optional components separated by commas, e.g. DELTA,ICEBERG",
     )
     parser_create.add_argument(
         "--initialization-actions",
